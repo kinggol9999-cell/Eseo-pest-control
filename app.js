@@ -846,6 +846,10 @@ function closeWkModal() {
 // ── Firebase 무료 구조에 맞춘 데이터 계층 ──────────────
 
 // ── 공지사항 ───────────────────────────────────────────────
+function closeNotice() {
+  var popup = document.getElementById('notice-popup');
+  if (popup) popup.style.display = 'none';
+}
 function loadNotice() {
   DB.ref('public/notice').once('value', function(snap) {
     if (!snap.exists()) return;
