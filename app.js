@@ -1153,6 +1153,7 @@ function doLogin() {
     return AUTH.signInWithEmailAndPassword(loginEmail(id), pw);
   }).then(function(cred) {
     LOGIN_PENDING--;
+    DEFERRED_GUEST_LOAD = false;
     document.getElementById('login-pw').value = '';
     try { localStorage.setItem('saved_id', String(id).trim().toLowerCase()); } catch (e) {}
     var u = AUTH.currentUser;
@@ -1167,8 +1168,12 @@ function doLogin() {
   }, function(e) {
     LOGIN_PENDING--;
     toast(errMsg(e));
-    if (AUTH.currentUser && AUTH.currentUser.isAnonymous) { loadNotice(); loadPubWorkers(); }
-    else if (!AUTH.currentUser) scheduleGuestSignIn();   // 로그인 실패 뒤에는 고객(익명) 상태로 돌아간다
+    if (AUTH.currentUser && AUTH.currentUser.isAnonymous) {
+      // 로그인 진행 중에 끝난 익명 세션이 미뤄 둔 공지·작업자 로딩을 이제 처리한다
+      if (DEFERRED_GUEST_LOAD) { DEFERRED_GUEST_LOAD = false; loadNotice(); loadPubWorkers(); }
+    } else if (!AUTH.currentUser) {
+      scheduleGuestSignIn();   // 로그인 실패 뒤에는 고객(익명) 상태로 돌아간다
+    }
   });
 }
 
@@ -1241,6 +1246,7 @@ var BOOTED = false;
 var AUTH_SEEN = false;     // onAuthStateChanged 첫 통지 여부(첫 방문 vs 직원 로그아웃 구분)
 var ENTERING_UID = null;   // enterSession 진행 중인 uid(같은 사용자 중복 진입 방지)
 var LOGIN_PENDING = 0;     // 이메일 로그인 요청 진행 중 개수
+var DEFERRED_GUEST_LOAD = false;   // 로그인 진행 중에 익명 세션이 잡혀 공지·작업자 로딩을 미뤄 둠
 
 function showGateMsg(msg) {
   var el = document.getElementById('gate-msg');
@@ -1364,7 +1370,7 @@ function initAuth() {
     if (u.isAnonymous) {
       cancelGuestTimer();
       CUST_UID = u.uid;
-      if (LOGIN_PENDING) return;   // 이메일 로그인 진행 중에는 공지 팝업/첫 화면 이동으로 끼어들지 않는다
+      if (LOGIN_PENDING) { DEFERRED_GUEST_LOAD = true; return; }   // 이메일 로그인 진행 중 — 끝난 뒤(실패 시)에 처리
       loadNotice();
       loadPubWorkers();
       if (!BOOTED) {
@@ -1379,6 +1385,7 @@ function initAuth() {
       return;
     }
     cancelGuestTimer();
+    DEFERRED_GUEST_LOAD = false;
     enterSession(u);
   });
 }
