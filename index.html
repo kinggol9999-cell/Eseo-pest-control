@@ -1,623 +1,2399 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>24시 바퀴벌레 긴급출동</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#e7ebf0;color:#0f172a;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+a{color:inherit}
+img{display:block}
+#wrap{max-width:560px;margin:0 auto;min-height:100vh;background:#f4f6f9;position:relative;overflow-x:hidden}
+@media(min-width:760px){#wrap{box-shadow:0 0 0 1px #dde3ea,0 24px 70px rgba(15,23,42,.14)}}
+.screen{display:none}
+.screen.on{display:block}
+.wrap-pad{padding:0 0 30px}
+.pad-bottom{height:96px}
+
+/* ── 상단바 */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e6e9ef}
+.topbar h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px;flex:1;padding-left:4px}
+.iconbtn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:20px;color:#111827;flex-shrink:0}
+.iconbtn:active{background:#eef1f5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 18px;border-radius:14px;font-weight:800;font-size:16px;letter-spacing:-.2px;transition:transform .08s ease,opacity .15s;user-select:none;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn-primary{background:#dc2626;color:#fff;box-shadow:0 10px 22px -10px rgba(220,38,38,.6)}
+.btn-dark{background:#0f172a;color:#fff}
+.btn-ghost{background:#eef1f5;color:#111827}
+.btn-line{background:#fff;border:1.5px solid #d0d5dd;color:#111827}
+.btn-danger{background:#fff;border:1.5px solid #fca5a5;color:#b91c1c}
+.btn-sm{min-height:40px;padding:0 12px;font-size:13.5px;border-radius:10px;font-weight:700;gap:4px}
+.btn-block{width:100%}
+.link{color:#dc2626;font-weight:700;font-size:13.5px;padding:6px 2px}
+
+/* ── 홈 */
+.hero{position:relative;color:#fff;min-height:368px;padding:calc(12px + env(safe-area-inset-top)) 18px 24px;background:#0b1220 url(hero.jpg) center/cover no-repeat;display:flex;flex-direction:column;overflow:hidden}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,18,.55) 0%,rgba(5,9,18,.28) 38%,rgba(5,9,18,.9) 100%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Jua','Pretendard',sans-serif;font-size:18px;letter-spacing:.2px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.brand-img{width:34px;height:34px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.25);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.hero-login{font-size:12.5px;font-weight:700;color:#e5e7eb;padding:8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);min-height:34px}
+.hero-login:active{background:rgba(255,255,255,.2)}
+.hero-emblem{position:absolute;right:-10px;top:88px;width:132px;height:auto;border-radius:24px;opacity:.88;z-index:0;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.hero-body{margin-top:auto;padding-top:88px}
+.hero-kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.4px;color:#111827;background:#fbbf24;padding:5px 11px;border-radius:99px}
+.hero h1{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:34px;line-height:1.18;margin:12px 0 8px;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.hero p{margin:0 0 18px;font-size:14px;color:#e2e8f0;line-height:1.55;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero-cta{width:100%;min-height:58px;font-size:17.5px;border-radius:16px;justify-content:space-between;padding:0 20px}
+.hero-cta small{font-size:12.5px;font-weight:700;opacity:.9;background:rgba(0,0,0,.18);padding:5px 9px;border-radius:99px}
+.trust{display:flex;justify-content:space-around;gap:4px;background:#0b1220;color:#e5e7eb;padding:0 8px 14px;font-size:12px;font-weight:700}
+.trust span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.trust i{font-style:normal}
+.notice-bar{display:flex;align-items:center;gap:8px;width:calc(100% - 28px);margin:12px 14px 0;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:11px 12px;text-align:left;min-height:46px}
+.nb-tag{flex-shrink:0;background:#ea580c;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
+.nb-text{flex:1;font-size:13px;color:#7c2d12;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-arrow{color:#c2410c;font-size:18px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 14px 12px}
+.quick button{background:#fff;border:1px solid #e6e9ef;border-radius:16px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#111827;min-height:86px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.quick button:active{background:#f8fafc}
+.qi{font-size:24px;line-height:1}
+.card{background:#fff;border-radius:18px;padding:16px;margin:0 14px 12px;border:1px solid #e7eaf0;box-shadow:0 1px 2px rgba(16,24,40,.03),0 12px 28px -24px rgba(16,24,40,.25)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.sec-head h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px}
+.cnt{display:inline-block;min-width:22px;text-align:center;background:#eef1f5;color:#334155;border-radius:99px;padding:1px 7px;font-size:12.5px;font-weight:800;margin-left:2px}
+.price-mini{display:flex;flex-direction:column}
+.pm-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #e8ebf0;font-size:14.5px}
+.pm-row:last-child{border-bottom:none}
+.pm-size{color:#334155;font-weight:600}
+.pm-amt{font-weight:800;color:#111827}
+.pm-amt.muted,.muted{color:#667085 !important;font-weight:700}
+.fine{font-size:12px;color:#667085;margin:8px 0 0;line-height:1.5}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:fl}
+.flow li{display:flex;gap:12px;align-items:flex-start;position:relative;counter-increment:fl}
+.flow li:before{content:counter(fl);flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#fee2e2;color:#b91c1c;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.flow li b{display:block;font-size:14.5px}
+.flow li span{font-size:12.5px;color:#667085;line-height:1.45}
+.comp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.comp-chip{font-size:12.5px;font-weight:700;color:#166534;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:99px;padding:5px 10px}
+.foot{padding:10px 18px 26px;text-align:center;font-size:12px;color:#667085;line-height:1.7}
+.foot-call{margin-top:2px}
+.foot-tel{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:800;color:#111827;text-decoration:none;background:#fff;border:1px solid #d0d5dd;padding:9px 16px;border-radius:99px;min-height:44px;line-height:26px}
+
+/* ── 신청 화면 */
+.lead{margin:14px 16px 10px;font-size:14px;color:#475467;line-height:1.55}
+.lead b{color:#111827}
+.banner{margin:0 14px 10px;border-radius:14px;padding:11px 13px;font-size:13px;font-weight:700}
+.banner.night{background:#0f172a;color:#fde68a}
+.bcard{padding:14px}
+.bh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bh h3{margin:0;font-size:15.5px;font-weight:800;flex:1}
+.bh h3 small{font-weight:600;color:#667085;font-size:12px}
+.bnum{width:24px;height:24px;border-radius:50%;background:#0f172a;color:#fff;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.bnum.opt{background:#f1f5f9;color:#475467}
+.ok-tag{font-size:11.5px;font-weight:800;color:#15803d;background:#dcfce7;border-radius:99px;padding:3px 8px}
+.size-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.size-opt{position:relative;text-align:left;border:1.5px solid #e4e7ec;border-radius:14px;padding:11px 12px;background:#fff;min-height:82px;display:flex;flex-direction:column;justify-content:center}
+.size-opt:active{background:#f8fafc}
+.so-label{font-weight:800;font-size:15.5px;letter-spacing:-.2px}
+.so-sub{font-size:11.5px;color:#667085;margin-top:1px}
+.so-price{margin-top:5px;font-weight:800;color:#dc2626;font-size:15px}
+.size-opt.sel{border-color:#dc2626;background:#fef2f2;box-shadow:0 0 0 3px rgba(220,38,38,.1)}
+.size-opt.full{grid-column:1/-1;min-height:64px}
+.so-check{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:#dc2626;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.select-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;border:1.5px solid #d0d5dd;border-radius:13px;padding:0 14px;font-size:15.5px;color:#667085;background:#fff;text-align:left;font-weight:600}
+.select-btn.has{color:#111827;font-weight:800;border-color:#94a3b8}
+.select-btn span{color:#94a3b8}
+.fld{width:100%;min-height:52px;border:1.5px solid #d0d5dd;border-radius:13px;padding:12px 14px;font-size:16px;background:#fff;outline:none;appearance:none;-webkit-appearance:none}
+.fld:focus{border-color:#0f172a;box-shadow:0 0 0 3px rgba(15,23,42,.08)}
+.fld-row{display:flex;flex-direction:column;gap:8px}
+textarea.fld{min-height:64px;resize:vertical;line-height:1.5;font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;background:#fffbeb;border:1px solid #fde68a;border-radius:13px;padding:12px 13px;margin-bottom:8px}
+.chk input{width:22px;height:22px;margin:1px 0 0;flex-shrink:0;accent-color:#dc2626}
+.chk b{font-size:14.5px}
+.chk small{font-size:12px;color:#854d0e;line-height:1.45;display:block;margin-top:2px}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:center;pointer-events:none}
+.sticky-bar>div,.sticky-bar .qb-inner{pointer-events:auto}
+.qb-inner{width:100%;max-width:560px;background:#fff;border-top:1px solid #e6e9ef;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;box-shadow:0 -10px 30px -18px rgba(15,23,42,.3)}
+.qb-info{flex:1;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.qb-info small{font-size:11.5px;color:#667085;font-weight:700}
+.qb-info b{font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qb-info span{font-size:11.5px;color:#667085}
+.qb-btn{min-height:52px;padding:0 26px;flex-shrink:0}
+
+/* ── 신청 완료 */
+.done-wrap{padding:26px 18px 30px;text-align:center}
+.done-mark{width:74px;height:74px;border-radius:50%;background:#dcfce7;color:#15803d;font-size:36px;display:flex;align-items:center;justify-content:center;margin:14px auto 14px;animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.done-wrap h1{font-size:23px;font-weight:800;margin:0 0 6px;letter-spacing:-.4px}
+.done-wrap p{font-size:14px;color:#475467;margin:0 0 16px}
+.code-box{background:#0f172a;color:#fff;border-radius:20px;padding:18px 16px;margin:0 0 12px}
+.code-box small{font-size:12.5px;color:#94a3b8;font-weight:700}
+.code-box .code{font-family:'Barlow Condensed','JetBrains Mono','Pretendard',sans-serif;font-size:52px;font-weight:800;letter-spacing:10px;line-height:1.15;color:#fde68a}
+.code-box .code-sub{font-size:12px;color:#94a3b8;margin-top:2px}
+.sum-card{background:#fff;border:1px solid #e7eaf0;border-radius:16px;padding:14px;text-align:left;margin:0 0 12px}
+.sum-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}
+.sum-row span{color:#667085}
+.sum-row b{font-weight:800;text-align:right}
+.info-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:14px;padding:13px 14px;font-size:13.5px;line-height:1.6;text-align:left;margin:0 0 16px}
+.info-box b{color:#1e40af}
+
+/* ── 내 신청 현황 */
+.lookup-form{margin:14px 14px 0}
+.lk-row{display:flex;gap:8px}
+.lk-row .fld{flex:1;min-width:0}
+.lk-code{flex:0 0 118px;text-align:center;letter-spacing:4px;font-weight:800}
+.lk-exp{margin:8px 2px 14px;font-size:12.5px;color:#667085;line-height:1.5}
+.lk-card{background:#fff;border:1px solid #e7eaf0;border-radius:18px;padding:16px;margin:0 14px 12px;box-shadow:0 1px 2px rgba(16,24,40,.03),0 12px 28px -24px rgba(16,24,40,.25)}
+.lk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.lk-name{font-weight:800;font-size:16px}
+.lk-sub{font-size:13px;color:#667085;margin:0 0 10px}
+.steps{display:flex;justify-content:space-between;position:relative;margin:14px 0 8px}
+.steps:before{content:'';position:absolute;left:10%;right:10%;top:7px;height:2px;background:#e4e7ec}
+.step{position:relative;flex:1;text-align:center;font-size:10.5px;color:#98a2b3;font-weight:600}
+.step i{display:block;width:16px;height:16px;border-radius:50%;background:#e4e7ec;margin:0 auto 5px;position:relative;z-index:1;border:3px solid #fff;box-sizing:content-box}
+.step.done{color:#15803d}
+.step.done i{background:#15803d}
+.step.now{color:#dc2626;font-weight:800}
+.step.now i{background:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.16)}
+.lk-status-line{font-size:13px;font-weight:700;color:#0f172a;background:#f8fafc;border-radius:10px;padding:9px 11px;margin:6px 0 10px}
+.lk-cancel{background:#f1f5f9;color:#475467;border-radius:10px;padding:10px;font-size:13px;font-weight:700}
+.lk-detail{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:#334155;margin:8px 0}
+.lk-detail div{display:flex;gap:7px;align-items:flex-start}
+.lk-detail i{font-style:normal;flex-shrink:0}
+.lk-company{margin-top:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:13px;padding:11px 12px}
+.lk-company .lc-t{font-size:12px;font-weight:800;color:#166534;margin-bottom:3px}
+.lk-company .lc-n{font-size:15px;font-weight:800}
+.lk-company a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#15803d;color:#fff;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:800;text-decoration:none;min-height:44px}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.b-wait{background:#fef3c7;color:#92400e}
+.b-assigned{background:#dbeafe;color:#1e40af}
+.b-accepted{background:#e0e7ff;color:#3730a3}
+.b-contact{background:#cffafe;color:#155e75}
+.b-moving{background:#ffedd5;color:#9a3412}
+.b-working{background:#fee2e2;color:#991b1b}
+.b-done{background:#dcfce7;color:#166534}
+.b-cancel{background:#e5e7eb;color:#4b5563}
+
+/* ── 가격표 */
+.ptbl{width:100%;border-collapse:collapse;font-size:14px;border:1px solid #e7eaf0;border-radius:14px;overflow:hidden;margin:0 0 12px;background:#fff}
+.ptbl th,.ptbl td{padding:11px 6px;border-bottom:1px solid #eef1f5;text-align:center}
+.ptbl th{background:#f8fafc;color:#667085;font-size:12px;font-weight:800}
+.ptbl td:first-child{font-weight:700;text-align:left;padding-left:12px}
+.ptbl .pb{font-weight:800;color:#111827}
+.ptbl .pr{font-weight:800;color:#dc2626}
+.ptbl tr:last-child td{border-bottom:none}
+.ybox{background:#fffbeb;border:1px solid #fde68a;border-radius:13px;padding:12px 13px;font-size:13px;color:#854d0e;margin:0 0 12px;line-height:1.6}
+.ybox b{color:#713f12}
+.rbox{background:#fef2f2;border:1px solid #fecaca;border-radius:13px;padding:13px 14px;font-size:13px;color:#7f1d1d;line-height:1.65;margin:0 0 12px}
+.rbox b{color:#991b1b}
+.about-h{font-size:16px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.tiles{display:flex;flex-direction:column;gap:8px}
+.tile{display:flex;gap:11px;align-items:flex-start}
+.tile .tn{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#dc2626;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tile b{font-size:14px;display:block}
+.tile span{font-size:12.5px;color:#667085;line-height:1.5}
+.acc{border:1px solid #e7eaf0;border-radius:14px;overflow:hidden;background:#fff;margin:0 0 12px}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 15px;font-weight:800;font-size:14.5px;min-height:50px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:'▾';color:#98a2b3;font-size:13px}
+.acc[open] summary:after{content:'▴'}
+.acc .acc-b{padding:0 15px 15px;font-size:13px;color:#475467;line-height:1.65}
+.acc .acc-b img{width:100%;border-radius:10px;margin-top:8px}
+.biz-row{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border-radius:11px;padding:11px 12px;margin-bottom:8px}
+.biz-row b{font-size:14px}
+.biz-row small{display:block;color:#667085;font-size:11.5px}
+.call-pill{display:inline-block;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:10px}
+.call-on{background:#dcfce7;color:#166534}
+.call-off{background:#f1f5f9;color:#475467}
+.reg-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+
+/* ── 로그인·비밀번호 설정 */
+.auth{min-height:100vh;background:#0b1220 url(hero.jpg) center/cover no-repeat;color:#fff;padding:calc(36px + env(safe-area-inset-top)) 24px 34px;display:flex;flex-direction:column;align-items:center;position:relative}
+.auth:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,18,.78),rgba(5,9,18,.93));}
+.auth>*{position:relative;z-index:1}
+.auth-emblem{width:84px;height:84px;object-fit:cover;border-radius:22px;border:1px solid rgba(255,255,255,.2);box-shadow:0 16px 40px rgba(0,0,0,.5);margin-bottom:14px}
+.auth h1{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:26px;margin:0 0 6px;letter-spacing:0}
+.auth p{font-size:13px;color:#cbd5e1;text-align:center;line-height:1.6;margin:0 0 22px}
+.auth p b{color:#fde68a}
+.auth-box{width:100%;max-width:380px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.auth-box input{width:100%;min-height:52px;border-radius:13px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font-size:16px;outline:none}
+.auth-box input::placeholder{color:rgba(255,255,255,.45)}
+.auth-box input:focus{border-color:#fbbf24}
+.auth-note{font-size:11.5px;color:#94a3b8;line-height:1.55;margin:2px 2px 0}
+.auth-back{margin-top:18px;background:rgba(255,255,255,.08);color:#e2e8f0;min-height:48px;border-radius:13px;padding:0 20px;font-size:14px;font-weight:700}
+
+/* ── 마스터·업체 */
+.ahead{background:#0f172a;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.ahead.company{background:linear-gradient(135deg,#14532d,#0f172a)}
+.ahead-sub{font-size:11.5px;color:#94a3b8;font-weight:700;letter-spacing:.2px;margin-bottom:2px}
+.ahead-title{font-size:19px;font-weight:800;letter-spacing:-.2px}
+.ahead-title b{color:#fde68a}
+.ahead-title b.hot{color:#fca5a5}
+.ahead-out{flex-shrink:0;font-size:12.5px;font-weight:700;color:#e2e8f0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 13px;min-height:36px}
+.atabs{position:sticky;top:0;z-index:40;display:flex;background:#fff;border-bottom:1px solid #e6e9ef;padding-top:env(safe-area-inset-top);margin-top:calc(-1 * env(safe-area-inset-top))}
+.atab{flex:1;min-height:50px;font-size:14px;font-weight:800;color:#667085;position:relative;display:flex;align-items:center;justify-content:center;gap:5px}
+.atab.on{color:#dc2626}
+.atab.on:after{content:'';position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#dc2626}
+.dot-badge{background:#dc2626;color:#fff;font-size:10.5px;font-weight:800;border-radius:99px;padding:1px 6px;min-width:18px;text-align:center}
+.apad{padding:14px 0 40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 14px 14px}
+.stat{background:#fff;border:1px solid #e7eaf0;border-radius:15px;padding:11px 10px;text-align:center;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+.stat-n{font-size:23px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.stat-l{font-size:11.5px;color:#667085;font-weight:700;margin-top:2px}
+.stat.hot{background:#fef2f2;border-color:#fecaca}
+.stat.hot .stat-n{color:#dc2626}
+.sec-head.pad{padding:0 4px}
+.apad>.sec-head{margin:16px 16px 8px}
+.empty{margin:0 14px 12px;background:#fff;border:1px dashed #d5dbe3;border-radius:14px;padding:18px 14px;text-align:center;color:#667085;font-size:13.5px}
+.bk-card{background:#fff;border:1px solid #e7eaf0;border-radius:17px;padding:14px;margin:0 14px 10px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.bk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.bk-who{font-size:15.5px;font-weight:800}
+.bk-code{font-size:12px;color:#667085;font-weight:700;margin-left:4px}
+.bk-lines{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:#334155}
+.bk-lines>div{display:flex;gap:6px;align-items:flex-start}
+.bk-lines i{font-style:normal;flex-shrink:0}
+.bk-lines a{color:#111827;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.bk-lines .memo{color:#475467}
+.bk-date{font-size:11.5px;color:#98a2b3;margin-top:3px}
+.amt{color:#dc2626}
+.night-tag{font-size:10.5px;font-weight:800;background:#0f172a;color:#fde68a;border-radius:6px;padding:1px 5px;vertical-align:1px}
+.bk-company{margin-top:7px;font-size:13px;font-weight:700;color:#1e3a8a;background:#eff6ff;border-radius:10px;padding:7px 9px}
+.declined{display:block;font-size:11.5px;color:#b45309;font-weight:700;margin-top:4px}
+.bk-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 14px 8px}
+.fchip{min-height:36px;padding:0 12px;border-radius:99px;background:#fff;border:1px solid #d5dbe3;font-size:12.5px;font-weight:700;color:#475467}
+.fchip.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.search-half{margin:0 14px 10px}
+.search-half .fld{min-height:46px;font-size:14.5px;padding:9px 13px;border-radius:12px}
+.co-card{background:#fff;border:1px solid #e7eaf0;border-radius:17px;padding:14px;margin:0 14px 10px}
+.co-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.co-name{font-size:16px;font-weight:800}
+.co-meta{font-size:13px;color:#475467;margin-top:3px;line-height:1.5}
+.co-areas{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.area-chip{font-size:11.5px;font-weight:700;background:#f1f5f9;color:#334155;border-radius:99px;padding:3px 8px}
+.co-stats{display:flex;gap:10px;margin-top:8px;font-size:12.5px;color:#475467;font-weight:700}
+.co-stats b{color:#111827}
+.set-card{background:#fff;border:1px solid #e7eaf0;border-radius:17px;padding:14px;margin:0 14px 12px}
+.set-card h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.set-card textarea{width:100%;min-height:120px;border:1.5px solid #d0d5dd;border-radius:12px;padding:11px 12px;font-size:14.5px;line-height:1.55;outline:none;resize:vertical}
+.row-btns{display:flex;gap:8px}
+.row-btns .btn{flex:1}
+.seg{display:flex;background:#eef1f5;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:42px;border-radius:10px;font-size:13.5px;font-weight:800;color:#475467}
+.seg button.on{background:#fff;color:#111827;box-shadow:0 1px 3px rgba(16,24,40,.15)}
+.seg button.on.on-avail{color:#15803d}
+.seg button.on.on-busy{color:#b91c1c}
+
+/* ── 바텀시트·대화상자 */
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.58);display:none;align-items:flex-end;justify-content:center}
+.overlay.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:88vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(28px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;gap:6px;padding:14px 12px 8px 16px}
+.sheet-head h3{margin:0;font-size:17px;font-weight:800;flex:1;letter-spacing:-.2px}
+.sheet-body{overflow-y:auto;padding:0 16px 16px;-webkit-overflow-scrolling:touch}
+.sheet-foot{padding:10px 16px 14px;border-top:1px solid #eef1f5}
+.gtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 10px;flex-shrink:0;scrollbar-width:none}
+.gtabs::-webkit-scrollbar{display:none}
+.gtab{flex-shrink:0;min-height:38px;padding:0 13px;border-radius:99px;background:#f1f5f9;color:#475467;font-size:13px;font-weight:800}
+.gtab.on{background:#0f172a;color:#fff}
+.dist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dist{min-height:46px;border-radius:11px;background:#f8fafc;border:1px solid #e4e7ec;font-size:13.5px;font-weight:700;color:#334155;padding:4px 2px}
+.dist.sel{background:#fef2f2;border-color:#dc2626;color:#b91c1c}
+.dist.all{width:100%;margin-bottom:8px;background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.dist.all.sel{background:#0f172a;border-color:#0f172a;color:#fff}
+.pick-co{display:flex;flex-direction:column;gap:8px}
+.pick-item{display:block;width:100%;text-align:left;border:1.5px solid #e4e7ec;border-radius:14px;padding:12px 13px;background:#fff}
+.pick-item:active{background:#f8fafc}
+.pick-item .pi-top{display:flex;align-items:center;gap:6px}
+.pick-item .pi-name{font-weight:800;font-size:15.5px}
+.pick-item .pi-meta{font-size:12.5px;color:#475467;margin-top:3px;line-height:1.45}
+.match-tag{font-size:10.5px;font-weight:800;background:#dcfce7;color:#166534;border-radius:99px;padding:2px 7px}
+.dlg{background:#fff;border-radius:20px;width:calc(100% - 44px);max-width:360px;padding:20px 18px 16px;margin:auto;animation:pop .18s ease-out}
+.dlg h3{margin:0 0 8px;font-size:17px;font-weight:800}
+.dlg p{margin:0 0 16px;font-size:14px;color:#475467;line-height:1.6}
+.dlg-text{font-size:14px;color:#334155;line-height:1.7;margin:0 0 16px;max-height:52vh;overflow-y:auto;white-space:pre-wrap}
+.dlg-btns{display:flex;gap:8px}
+.dlg-btns .btn{flex:1;min-height:48px;font-size:15px}
+.dlg .btn-block{margin-top:4px}
+.form-fld{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+.form-fld label{font-size:12.5px;font-weight:800;color:#475467}
+.form-fld label .req{color:#dc2626}
+.form-fld .fld{min-height:48px;font-size:15px;padding:10px 12px}
+.form-fld .fld:disabled{background:#f1f5f9;color:#667085}
+.form-hint{font-size:11.5px;color:#98a2b3;line-height:1.5;margin-top:2px}
+.chips-edit{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip-rm{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;background:#eef1f5;color:#334155;border-radius:99px;padding:4px 6px 4px 10px}
+.chip-rm button{width:20px;height:20px;border-radius:50%;background:#cbd5e1;color:#334155;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+
+/* ── 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(12px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:99px;font-size:13.5px;font-weight:700;z-index:2000;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 40px);text-align:center;box-shadow:0 10px 30px rgba(15,23,42,.35)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <section id="sc-home" class="screen on"><div style="padding:80px 20px;text-align:center;color:#98a2b3">불러오는 중…</div></section>
+  <section id="sc-book" class="screen"></section>
+  <section id="sc-done" class="screen"></section>
+  <section id="sc-lookup" class="screen"></section>
+  <section id="sc-price" class="screen"></section>
+  <section id="sc-about" class="screen"></section>
+  <section id="sc-login" class="screen"></section>
+  <section id="sc-pwsetup" class="screen"></section>
+  <section id="sc-admin" class="screen"></section>
+  <section id="sc-company" class="screen"></section>
+</div>
+<div id="overlay" class="overlay" onclick="if(event.target===this)closeSheet()"></div>
+<div id="toast" class="toast" role="status"></div>
+
 <!-- Firebase SDK: 저장소에 함께 올린 파일(CDN 장애와 무관) -->
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-database-compat.js"></script>
-<style>
-@font-face{font-family:'Pre';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff') format('woff');}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;font-family:'Pre',sans-serif;background:#f8f9fa;overflow-x:hidden;}
-body.locked{overflow:hidden;position:fixed;width:100%;height:100vh;}
-.screen{display:none;}
-@keyframes slideDown{from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
-@keyframes pulse{0%,100%{box-shadow:0 2px 12px rgba(231,76,60,.15);}50%{box-shadow:0 2px 20px rgba(231,76,60,.45);}}
+<script>
+(function(){
+'use strict';
 
-/* ── 한글 입력 IME 픽스: 모든 입력 필드 공통 */
-input, textarea, select {
-  -webkit-user-select: text !important;
-  user-select: text !important;
+// ─────────────────────────────────────────────────────────────
+// Firebase 무료(Spark) 데이터 계층 — 개편된 「24시 바퀴벌레 긴급출동」 화면(page.html)이
+// 서버 API 대신 Firebase Auth(이메일/익명) + Realtime Database 를 쓰도록 연결한다.
+//   · 화면 코드는 페이지(src/redesign.src.html) 그대로 두고, api(path, opt) 호출만 이 계층이 받는다.
+//   · 평문 비밀번호는 어디에도 저장하지 않는다(비밀번호는 Firebase Auth 가 보관).
+//   · 마스터 UID 는 /meta/masterUid (콘솔/마이그레이션 값) 로 정해진다.
+// ─────────────────────────────────────────────────────────────
+var FB_CONFIG = {
+  apiKey: "AIzaSyAHU0tia2PKucx8rhXZ6D6R8OtLf5bMLEk",
+  authDomain: "cockroach-a8822.firebaseapp.com",
+  databaseURL: "https://cockroach-a8822-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "cockroach-a8822",
+  storageBucket: "cockroach-a8822.firebasestorage.app",
+  messagingSenderId: "811643267338",
+  appId: "1:811643267338:web:bc72a1103574eb6462f2f3"
+};
+firebase.initializeApp(FB_CONFIG);
+var DB = firebase.database();
+var AUTH = firebase.auth();
+if (typeof window !== 'undefined' && window.__FB_EMULATOR) {
+  if (window.__FB_EMULATOR.database) DB.useEmulator(window.__FB_EMULATOR.database[0], window.__FB_EMULATOR.database[1]);
+  if (window.__FB_EMULATOR.auth) AUTH.useEmulator(window.__FB_EMULATOR.auth);
 }
-.form-control, .form-select {
-  -webkit-appearance: none;
-  appearance: none;
-  touch-action: manipulation;
+
+var FB_EMAIL_DOMAIN = 'cockroach-a8822.firebaseapp.com';
+var FB_SIZES = [
+  {key:'10', label:'원룸 (10평 이하)', short:'10평 이하', day:80000, night:120000},
+  {key:'20', label:'투룸 (20평 이하)', short:'20평 이하', day:90000, night:140000},
+  {key:'30', label:'쓰리룸 (30평 이하)', short:'30평 이하', day:110000, night:160000},
+  {key:'40', label:'30평대 (40평 이하)', short:'40평 이하', day:130000, night:180000},
+  {key:'50', label:'40평대 (50평 이하)', short:'50평 이하', day:150000, night:200000},
+  {key:'50+', label:'50평 이상 (별도 문의)', short:'50평 이상', day:null, night:null}
+];
+var FB_SIZE_BY_KEY = {};
+FB_SIZES.forEach(function(s){ FB_SIZE_BY_KEY[s.key] = s; });
+var FB_DEPOSIT_DAY = 20000, FB_DEPOSIT_NIGHT = 30000;
+var FB_STATUSES = ['접수중','배정완료','수락됨','연락중','이동중','작업중','완료','취소'];
+var FB_ACTIVE = ['배정완료','수락됨','연락중','이동중','작업중'];
+var FB_VISIBLE_ASSIGNED = ['배정완료','수락됨','연락중','이동중','작업중','완료'];
+var FB_COMPANY_NEXT = {'배정완료':'수락됨','수락됨':'연락중','연락중':'이동중','이동중':'작업중','작업중':'완료'};
+// 개편 전 SQLite 판과 같은 시드 사업체(등록 화면 기본값으로만 제안한다 — 계정은 마스터가 비밀번호를 정해 등록)
+var FB_SEED_COMPANY = {id:'eseo', name:'이서아빠해충방역', owner:'김정구', phone:'01025895746',
+  areas:['서울','경기북부','경기남부','경기서부','인천','창원시']};
+
+// ── 오류 ─────────────────────────────────────────────────────
+function fbFail(status, msg) { var e = new Error(msg); e.status = status; e.__fb = true; return e; }
+function fbErrMsg(e) {
+  var c = (e && e.code) || '';
+  if (c === 'auth/wrong-password' || c === 'auth/invalid-credential' || c === 'auth/invalid-login-credentials' || c === 'auth/user-not-found')
+    return '아이디 또는 비밀번호가 틀렸습니다.';
+  if (c === 'auth/invalid-email') return '아이디는 영문·숫자 3~20자로 입력하세요.';
+  if (c === 'auth/email-already-in-use') return '이미 사용 중인 아이디입니다. (이전에 삭제한 업체의 아이디일 수 있으니 다른 아이디를 사용해 주세요.)';
+  if (c === 'auth/weak-password') return '비밀번호는 6자 이상이어야 합니다.';
+  if (c === 'auth/network-request-failed') return '네트워크 오류입니다. 잠시 후 다시 시도하세요.';
+  if (c === 'auth/too-many-requests') return '시도가 너무 많습니다. 잠시 후 다시 시도하세요.';
+  if (c === 'auth/requires-recent-login') return '다시 로그인한 뒤 변경해 주세요.';
+  if (c === 'PERMISSION_DENIED' || (e && e.message === 'PERMISSION_DENIED')) return '권한이 없습니다.';
+  return (e && e.message) ? String(e.message) : '알 수 없는 오류가 발생했습니다.';
+}
+function fbWrap(e) {
+  if (e && e.__fb) return e;
+  var er = new Error(fbErrMsg(e));
+  er.__fb = true;
+  er.status = (e && (e.code === 'PERMISSION_DENIED' || e.message === 'PERMISSION_DENIED')) ? 403 : ((e && e.status) || 0);
+  return er;
+}
+function fbClean(v, n) { return String(v == null ? '' : v).trim().slice(0, n || 200); }
+function fbDigits(v) { return String(v || '').replace(/\D/g, '').slice(0, 20); }
+function fbLoginEmail(id) { return String(id || '').trim().toLowerCase() + '@' + FB_EMAIL_DOMAIN; }
+function fbGet(path) {
+  return DB.ref(path).once('value').then(function(s){ return s.exists() ? s.val() : null; });
 }
 
-/* 공지사항 팝업 */
-.notice-wrap{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;}
-.notice-box{background:#fff;border-radius:20px;width:100%;max-width:360px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3);}
-.notice-header{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;}
-.notice-header h3{font-size:1rem;font-weight:900;margin:0;}
-.notice-body{padding:18px;font-size:.88rem;color:#333;line-height:1.8;max-height:60vh;overflow-y:auto;white-space:pre-wrap;}
-.notice-footer{padding:14px 18px;border-top:1px solid #eee;display:flex;gap:8px;}
-.notice-close-btn{flex:1;padding:12px;border:none;border-radius:10px;background:#e74c3c;color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;}
-
-/* 메인 */
-#s-main{position:relative;min-height:100vh;display:none;flex-direction:column;justify-content:flex-end;padding-bottom:50px;background:url('bg.jpg') center/cover no-repeat;}
-#s-main.active{display:flex!important;}
-#s-main::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1;}
-.t-wrap{position:absolute;top:0;left:0;right:0;z-index:3;text-align:center;padding-top:12vh;}
-.t-badge{display:inline-block;background:#e74c3c;color:#fff;font-size:.7rem;font-weight:900;letter-spacing:2px;padding:5px 16px;border-radius:30px;margin-bottom:14px;}
-.t-main{font-family:'Noto Serif KR',serif;font-size:2.4rem;font-weight:900;color:#fff;line-height:1.2;text-shadow:0 3px 16px rgba(0,0,0,.8);margin-bottom:8px;}
-.t-sub{font-family:'Noto Serif KR',serif;font-size:1.5rem;font-weight:700;color:rgba(255,255,255,.93);letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,.7);margin-bottom:6px;}
-.t-desc{color:rgba(255,255,255,.65);font-size:.78rem;letter-spacing:1.5px;}
-.t-line{width:36px;height:2px;background:#e74c3c;border-radius:2px;margin:12px auto 0;}
-.main-btns{position:relative;z-index:2;width:100%;padding:0 20px;}
-.mbtn{height:80px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;border-radius:15px;margin-bottom:10px;background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff!important;cursor:pointer;transition:all .15s;user-select:none;}
-.mbtn:active{transform:scale(.97);background:rgba(255,255,255,.2);}
-.adm-ico{position:absolute;top:16px;right:16px;z-index:10;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:7px 11px;color:#fff;font-size:.72rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;}
-
-/* 일반 페이지 */
-.pg{display:none;padding:22px 16px 80px;background:#fff;min-height:100vh;overflow-y:auto;}
-.pg.active{display:block;}
-.dark-pg{display:none;min-height:100vh;background:#1a1a2e;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;}
-.dark-pg.active{display:flex!important;}
-.dark-pg h2{color:#fff;font-weight:900;font-size:1.4rem;margin-bottom:6px;}
-.dark-pg>p{color:rgba(255,255,255,.5);font-size:.82rem;margin-bottom:28px;}
-.pg-ttl{font-weight:700;font-size:1.1rem;color:#111;border-left:5px solid #222;padding-left:10px;margin-bottom:20px;}
-
-/* 로그인 */
-.lbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:26px 22px;width:100%;}
-.lbox input{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:13px;margin-bottom:13px;width:100%;font-size:1rem;outline:none;
-  /* ★ IME 픽스 */
-  -webkit-user-select:text!important;user-select:text!important;
-  inputmode:text;
+// ── KST 시간 ──────────────────────────────────────────────────
+function fbKst(ms) {
+  var d = new Date((ms == null ? Date.now() : ms) + 9 * 3600 * 1000);
+  return {y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds()};
 }
-.lbox input::placeholder{color:rgba(255,255,255,.4);}
-.lbox input:focus{border-color:#e74c3c;}
-.red-btn{background:#e74c3c;color:#fff;border:none;border-radius:12px;padding:14px;width:100%;font-weight:700;font-size:1rem;cursor:pointer;}
+function fbPad2(n) { return (n < 10 ? '0' : '') + n; }
+function fbIsNight(ms) { var p = fbKst(ms); return p.h >= 22 || p.h < 10; }
+function fbDateStr(ms) {
+  var p = fbKst(ms), ampm = p.h < 12 ? '오전' : '오후', h12 = p.h % 12 || 12;
+  return p.y + '. ' + p.m + '. ' + p.d + '. ' + ampm + ' ' + h12 + ':' + fbPad2(p.mi) + ':' + fbPad2(p.s);
+}
+function fbKstDayStart(ms) {
+  var p = fbKst(ms);
+  return Date.UTC(p.y, p.m - 1, p.d) - 9 * 3600 * 1000;
+}
+function fbQuoteFor(sizeKey, ms) {
+  var s = FB_SIZE_BY_KEY[String(sizeKey || '')];
+  if (!s) return null;
+  var night = fbIsNight(ms);
+  var amount = night ? s.night : s.day;
+  var q = {sizeKey: s.key, label: s.label, short: s.short, night: night};
+  if (amount != null) { q.amount = amount; q.deposit = night ? FB_DEPOSIT_NIGHT : FB_DEPOSIT_DAY; }
+  return q;
+}
 
-/* 가격표 */
-.ptbl{width:100%;font-size:.85rem;border:1px solid #eee;border-radius:10px;overflow:hidden;margin-bottom:16px;}
-.ptbl th,.ptbl td{padding:11px 6px;border-bottom:1px solid #eee;text-align:center;}
-.ptbl th{background:#f8f9fa;color:#666;font-size:.75rem;}
-.pb{font-weight:700;color:#000;}.pr{font-weight:700;color:#d63031;}
-.ybox{background:#fff9db;border:1px solid #fab005;border-radius:10px;padding:12px;margin-bottom:16px;font-size:.85rem;}
-.rbox{background:#fff5f5;border:1px solid #ffa8a8;border-radius:12px;padding:15px;margin-bottom:16px;}
-.rbox h6{color:#e03131;font-weight:700;font-size:.9rem;margin-bottom:8px;}
-.rbox p{font-size:.83rem;color:#333;line-height:1.7;margin:0;}
-.bluebox{background:#e7f5ff;border:1px solid #74c0fc;color:#1971c2;border-radius:12px;padding:15px;margin-bottom:20px;font-weight:700;font-size:.88rem;}
+// ── SHA-256 (lookup 전화번호 확인용 — 순수 JS, https/localhost 어디서나 동작) ──
+var FB_SHA_K = [
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+];
+function fbRotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+function fbSha256(input) {
+  var str = String(input), bytes = [];
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    if (c < 0x80) bytes.push(c);
+    else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+      var c2 = str.charCodeAt(++i), cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+      bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    } else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  var hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+             (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var w = new Array(64);
+  for (var off = 0; off < bytes.length; off += 64) {
+    for (var t = 0; t < 16; t++)
+      w[t] = (bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) | (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3];
+    for (var t2 = 16; t2 < 64; t2++) {
+      var a15 = w[t2 - 15], a2 = w[t2 - 2];
+      var s0 = fbRotr(a15, 7) ^ fbRotr(a15, 18) ^ (a15 >>> 3);
+      var s1 = fbRotr(a2, 17) ^ fbRotr(a2, 19) ^ (a2 >>> 10);
+      w[t2] = (w[t2 - 16] + s0 + w[t2 - 7] + s1) | 0;
+    }
+    var a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (var t3 = 0; t3 < 64; t3++) {
+      var S1 = fbRotr(e, 6) ^ fbRotr(e, 11) ^ fbRotr(e, 25);
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + FB_SHA_K[t3] + w[t3]) | 0;
+      var S0 = fbRotr(a, 2) ^ fbRotr(a, 13) ^ fbRotr(a, 22);
+      var maj = (a & b) ^ (a & cc) ^ (b & cc);
+      var tt2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + tt2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  var out = '';
+  for (var k = 0; k < 8; k++) out += ('00000000' + (H[k] >>> 0).toString(16)).slice(-8);
+  return out;
+}
+function fbPhoneHash(code, phone) { return fbSha256(String(code) + '|' + fbDigits(phone)); }
 
-/* 상태 배지 */
-.st-b{display:inline-block;padding:4px 10px;border-radius:20px;font-size:.7rem;font-weight:700;}
-.st-접수중{background:#ffc107;color:#333;}.st-배정완료{background:#17a2b8;color:#fff;}
-.st-출동중{background:#fd7e14;color:#fff;}.st-완료{background:#28a745;color:#fff;}.st-취소{background:#6c757d;color:#fff;}
+// ── 인증(익명 고객 / 이메일 직원) ─────────────────────────────
+// 익명 가입과 이메일 로그인이 겹치면 늦게 끝난 쪽이 세션을 덮어쓴다(Firebase SDK는 응답 순서대로
+// currentUser를 바꾼다). 두 요청을 한 줄로 세워 이메일 로그인이 항상 마지막에 끝나게 한다.
+var FB_AUTH_OP = Promise.resolve();
+function fbQueueAuth(fn) {
+  var p = FB_AUTH_OP.then(fn, fn);
+  FB_AUTH_OP = p.then(function(){}, function(){});
+  return p;
+}
+var FB_GUEST_TMR = null;
+function fbCancelGuestTimer() { if (FB_GUEST_TMR) { clearTimeout(FB_GUEST_TMR); FB_GUEST_TMR = null; } }
+function fbEnsureAuth() {
+  if (AUTH.currentUser) return Promise.resolve(AUTH.currentUser.uid);
+  fbCancelGuestTimer();
+  return fbQueueAuth(function() {
+    if (AUTH.currentUser) return AUTH.currentUser.uid;
+    return AUTH.signInAnonymously().then(function(c) {
+      if (AUTH.currentUser && !AUTH.currentUser.isAnonymous) return AUTH.currentUser.uid;
+      return c.user.uid;
+    });
+  });
+}
+function fbSessionUser(uid, u) {
+  var out = {};
+  for (var k in (u || {})) out[k] = u[k];
+  out.key = uid; out.uid = uid;
+  return out;
+}
 
-/* 작업자 공개 카드 */
-.w-pub{border:1px solid #eee;border-radius:14px;padding:14px;margin-bottom:10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.04);cursor:pointer;}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;}
-.dot-g{background:#2ecc71;box-shadow:0 0 6px #2ecc71;animation:blink 1.5s infinite;}
-.dot-r{background:#e74c3c;}.dot-x{background:#aaa;}
+// ── 프로필 확인 ───────────────────────────────────────────────
+function fbProfileCheck(u) {
+  if (!u || u.isAnonymous) return Promise.resolve({ok:false, err: fbFail(401, '로그인 상태를 확인하지 못했습니다.')});
+  return Promise.all([fbGet('users/' + u.uid), fbGet('meta/masterUid'), fbGet('roles/' + u.uid)]).then(function(r) {
+    var prof = r[0], masterUid = r[1], roleVal = r[2];
+    var isMaster = !!masterUid && masterUid === u.uid;
+    if (isMaster) {
+      if (!prof) {
+        prof = {id: 'kinggol9999', name: '마스터관리자', role: 'master', status: 'approved', createdAt: Date.now()};
+        return DB.ref('users/' + u.uid).set(prof).then(function() {
+          return {ok: true, user: fbSessionUser(u.uid, Object.assign({}, prof, {role: 'master'}))};
+        });
+      }
+      if (roleVal !== 'master') DB.ref('roles/' + u.uid).set('master').catch(function(){});
+      var mprof = Object.assign({}, prof, {role: 'master'});
+      return {ok: true, user: fbSessionUser(u.uid, mprof)};
+    }
+    if (!prof) return {ok: false, err: fbFail(403, '등록된 계정이 없습니다. 계정은 본사(마스터)가 발급합니다.')};
+    if (prof.status === 'suspended') return {ok: false, err: fbFail(403, '이용이 정지된 업체입니다. 본사로 문의하세요.')};
+    if (prof.status === 'pending') return {ok: false, err: fbFail(403, '승인 대기 중입니다.')};
+    if (prof.status === 'rejected') return {ok: false, err: fbFail(403, '사용이 제한된 계정입니다.')};
+    if (prof.role !== 'company' || roleVal !== 'company' || prof.status !== 'approved')
+      return {ok: false, err: fbFail(403, '사용할 수 없는 계정입니다.')};
+    return {ok: true, user: fbSessionUser(u.uid, prof)};
+  });
+}
+function fbRequireMaster() {
+  var u = AUTH.currentUser;
+  if (!u || u.isAnonymous) return Promise.reject(fbFail(401, '로그인이 필요합니다.'));
+  return fbGet('meta/masterUid').then(function(mu) {
+    if (!mu || mu !== u.uid) throw fbFail(403, '마스터만 할 수 있습니다.');
+    return u.uid;
+  });
+}
+function fbRequireCompany() {
+  var u = AUTH.currentUser;
+  if (!u || u.isAnonymous) return Promise.reject(fbFail(401, '로그인이 필요합니다.'));
+  return fbGet('users/' + u.uid).then(function(prof) {
+    if (!prof || prof.role !== 'company') throw fbFail(403, '검증 업체만 할 수 있습니다.');
+    if (prof.status !== 'approved') throw fbFail(403, '이용이 정지된 업체입니다. 본사로 문의하세요.');
+    return {uid: u.uid, prof: prof};
+  });
+}
 
-/* 관리자 패널 */
-#s-admin{display:none;min-height:100vh;background:#f4f4f4;}
-#s-admin.active{display:block!important;}
-.anav{display:flex;background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100;overflow-x:auto;}
-.atab{flex:1;min-width:60px;text-align:center;padding:13px 4px;font-size:.68rem;color:#999;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
-.atab.on{color:#e74c3c;border-bottom-color:#e74c3c;font-weight:700;}
-.apg{display:none;padding:14px 14px 80px;overflow-y:auto;}
-.apg.on{display:block;}
-.cbadge{display:none;background:#e74c3c;color:#fff;border-radius:50%;width:16px;height:16px;font-size:.6rem;font-weight:900;line-height:16px;text-align:center;margin-left:3px;vertical-align:middle;}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
-.sc{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);}
-.sn{font-size:2rem;font-weight:900;color:#e74c3c;}.sl{font-size:.72rem;color:#999;margin-top:4px;}
-.bki{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
-.stbtn{font-size:.7rem;padding:5px 9px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:2px;}
-.stbtn.on{background:#e74c3c;color:#fff;border-color:#e74c3c;}
-.wkc{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
-.memc{background:#fff;border-radius:14px;padding:14px;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
-.mact{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
-.mb2{flex:1;min-width:70px;padding:8px 6px;border-radius:8px;border:none;font-size:.72rem;font-weight:700;cursor:pointer;}
-.mb2-g{background:#28a745;color:#fff;}.mb2-r{background:#e74c3c;color:#fff;}.mb2-b{background:#007bff;color:#fff;}.mb2-x{background:#6c757d;color:#fff;}
+// ── 공개 정보 ─────────────────────────────────────────────────
+function fbPublic() {
+  return Promise.all([fbGet('public/notice'), fbGet('public/masterStatus'), fbGet('public/companies')]).then(function(r) {
+    var notice = r[0];
+    if (notice && notice.enabled === false) notice = {enabled: false};
+    var compRaw = r[2] || {}, comps = [];
+    Object.keys(compRaw).forEach(function(k) {
+      var c = compRaw[k];
+      if (c && c.name) comps.push({name: c.name, areas: c.areas || [], area: c.area || ''});
+    });
+    comps.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
+    return {ok: true, notice: notice || null,
+      callStatus: (r[1] && r[1].callStatus) || 'available',
+      companies: comps, companyCount: comps.length, sizes: FB_SIZES,
+      deposit: {day: FB_DEPOSIT_DAY, night: FB_DEPOSIT_NIGHT}, nightNow: fbIsNight()};
+  }).catch(function(e){ throw fbWrap(e); });
+}
 
-/* 콜탭 */
-.st-bar{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:16px;color:#fff;}
-.ws-btn{border:none;border-radius:20px;color:#fff;font-size:.78rem;font-weight:700;padding:7px 14px;cursor:pointer;opacity:.55;transition:all .15s;margin:3px;}
-.ws-btn.on{opacity:1;box-shadow:0 0 0 3px #fff;transform:scale(1.05);}
-.call-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 12px rgba(0,0,0,.08);border-left:4px solid #e74c3c;animation:pulse 2s ease-in-out infinite;}
-.acc-btn{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;border:none;border-radius:12px;padding:12px 0;width:100%;font-weight:900;font-size:.95rem;cursor:pointer;margin-top:10px;}
-.my-rec{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+// ── 고객 예약 ─────────────────────────────────────────────────
+function fbPickFreeCode(tries) {
+  tries = tries || 0;
+  var c = String(Math.floor(1000 + Math.random() * 9000));
+  return DB.ref('lookup/' + c).once('value').then(function(s) {
+    if (!s.exists()) return c;
+    if (tries > 30) throw fbFail(500, '예약번호를 만들 수 없습니다(저장 공간 확인).');
+    return fbPickFreeCode(tries + 1);
+  });
+}
+function fbBuildView(b) {
+  var st = b.status || '';
+  var out = {code: b.code || '', name: b.name || '', status: st, size: b.size || '',
+    sizeKey: b.sizeKey || '', region: b.region || '', facilityRequest: !!b.facilityRequest,
+    memo: b.memo || '', createdAt: b.createdAt || 0, dateStr: b.dateStr || '',
+    quote: b.quote || null};
+  if (FB_VISIBLE_ASSIGNED.indexOf(st) >= 0 && (b.companyName || b.workerName)) {
+    out.companyName = b.companyName || b.workerName || '';
+    out.companyPhone = b.companyPhone || b.workerPhone || '';
+  }
+  return out;
+}
+function fbBook(body) {
+  var name = fbClean(body.name, 40), phone = fbClean(body.phone, 20);
+  var region = fbClean(body.region, 40), detail = fbClean(body.detail, 120), memo = fbClean(body.memo, 400);
+  var sizeKey = fbClean(body.sizeKey, 8);
+  var size = FB_SIZE_BY_KEY[sizeKey];
+  if (!name) return Promise.reject(fbFail(400, '이름을 입력하세요.'));
+  if (!(8 <= fbDigits(phone).length && fbDigits(phone).length <= 15)) return Promise.reject(fbFail(400, '연락처를 입력하세요.'));
+  if (!region) return Promise.reject(fbFail(400, '지역을 선택하세요.'));
+  if (!detail) return Promise.reject(fbFail(400, '세부 주소를 입력하세요.'));
+  if (!size) return Promise.reject(fbFail(400, '평수를 선택하세요.'));
+  return fbEnsureAuth().then(function(uid) {
+    return fbPickFreeCode().then(function(code) {
+      var now = Date.now();
+      var q = fbQuoteFor(size.key, now);
+      var bid = DB.ref('bookings').push().key;
+      var address = (region + ' ' + detail).trim();
+      var b = {name: name, phone: phone, region: region, detail: detail, address: address,
+        size: size.label, sizeKey: size.key, facilityRequest: !!body.facilityRequest,
+        memo: memo, status: '접수중', code: code, createdAt: now, dateStr: fbDateStr(now),
+        quote: q, cid: uid, updatedAt: now,
+        history: [{status: '접수중', at: now, by: 'customer'}]};
+      var lk = {bid: bid, code: code, status: '접수중', cid: uid, createdAt: now, updatedAt: now,
+        phoneTail: fbDigits(phone).slice(-4), phoneHash: fbPhoneHash(code, phone), view: fbBuildView(b)};
+      var paths = {};
+      paths['bookings/' + bid] = b;
+      paths['lookup/' + code] = lk;
+      return DB.ref().update(paths).then(function() {
+        return {ok: true, code: code, createdAt: now, quote: q};
+      });
+    });
+  }).catch(function(e){ throw fbWrap(e); });
+}
 
-/* 공통 */
-.load{text-align:center;padding:40px;color:#bbb;font-size:.9rem;}
-.empty{text-align:center;padding:40px 20px;color:#ccc;}
-.empty .ei{font-size:2.8rem;margin-bottom:8px;}
-.toast-bar{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:11px 22px;border-radius:30px;font-size:.83rem;z-index:9999;opacity:0;transition:opacity .3s;white-space:nowrap;pointer-events:none;}
-.toast-bar.show{opacity:1;}
-.modal-wrap{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.5);align-items:flex-end;}
-.modal-box{background:#fff;border-radius:20px 20px 0 0;padding:22px 18px 40px;width:100%;max-height:85vh;overflow-y:auto;}
-</style>
-</head>
-<body>
-<div class="toast-bar" id="toast"></div>
+// ── 내 신청 조회(연락처 + 예약번호) ───────────────────────────
+function fbLookup(body) {
+  var phone = fbClean(body.phone, 20), code = fbClean(body.code, 8);
+  if (!fbDigits(phone) || !code) return Promise.reject(fbFail(400, '연락처와 예약번호를 입력하세요.'));
+  if (!/^[0-9]{4}$/.test(code)) return Promise.resolve({ok: true, bookings: []});
+  return fbEnsureAuth().then(function() {
+    return DB.ref('lookup/' + code).once('value');
+  }).then(function(s) {
+    if (!s.exists()) return {ok: true, bookings: []};
+    var lk = s.val() || {};
+    if (lk.phoneHash) {
+      if (String(lk.phoneHash) !== fbPhoneHash(code, phone)) return {ok: true, bookings: []};
+    } else if (lk.phoneTail) {
+      if (String(lk.phoneTail) !== fbDigits(phone).slice(-4)) return {ok: true, bookings: []};
+    } else {
+      return {ok: true, bookings: []};
+    }
+    var v = lk.view ? Object.assign({}, lk.view) : {code: code, name: '', status: lk.status || '', size: '', region: '', facilityRequest: false, memo: '', createdAt: lk.createdAt || 0, dateStr: ''};
+    v.code = v.code || code;
+    v.status = lk.status || v.status;
+    return {ok: true, bookings: [v]};
+  }).catch(function(e){ throw fbWrap(e); });
+}
 
-<!-- 공지사항 팝업 -->
-<div id="notice-popup" class="notice-wrap" style="display:none;">
-  <div class="notice-box">
-    <div class="notice-header">
-      <h3>📢 공지사항</h3>
-      <button onclick="closeNotice()" style="background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:8px;padding:5px 10px;font-size:.8rem;cursor:pointer;">닫기</button>
-    </div>
-    <div class="notice-body" id="notice-body">⏳ 불러오는 중...</div>
-    <div class="notice-footer">
-      <button class="notice-close-btn" onclick="closeNotice()">확인</button>
-    </div>
-  </div>
-</div>
+// ── 로그인/로그아웃 ───────────────────────────────────────────
+var FB_LOGIN_PENDING = 0, FB_ENTERING_UID = null, FB_AUTH_SEEN = false;
+function fbLogin(body) {
+  var id = String(body.id || '').trim(), pw = String(body.password || '');
+  if (!id || !pw) return Promise.reject(fbFail(400, '아이디와 비밀번호를 입력하세요.'));
+  if (!/^[a-z0-9._-]{3,20}$/i.test(id)) return Promise.reject(fbFail(400, '아이디 또는 비밀번호가 틀렸습니다.'));
+  fbCancelGuestTimer();
+  FB_LOGIN_PENDING++;
+  return fbQueueAuth(function() {
+    return AUTH.signInWithEmailAndPassword(fbLoginEmail(id), pw);
+  }).then(function(cred) {
+    var u = (cred && cred.user) || AUTH.currentUser;
+    return fbProfileCheck(u).then(function(sess) {
+      FB_LOGIN_PENDING--;
+      if (!sess.ok) {
+        return AUTH.signOut().then(function(){ throw sess.err; });
+      }
+      return {ok: true, user: sess.user, token: 'firebase', expiresAt: 0};
+    });
+  }, function(e) {
+    FB_LOGIN_PENDING--;
+    throw fbFail(401, fbErrMsg(e));
+  }).catch(function(e){ throw fbWrap(e); });
+}
+function fbLogout() {
+  return AUTH.signOut().then(function(){ return {ok: true}; }).catch(function(e){ throw fbWrap(e); });
+}
+function fbMe() {
+  var u = AUTH.currentUser;
+  if (!u || u.isAnonymous) return Promise.reject(fbFail(401, '로그인이 필요합니다.'));
+  return fbProfileCheck(u).then(function(sess) {
+    if (!sess.ok) throw sess.err;
+    return {ok: true, user: sess.user};
+  }).catch(function(e){ throw fbWrap(e); });
+}
 
-<!-- 메인 -->
-<div id="s-main" class="screen">
-  <div class="t-wrap">
-    <div class="t-badge">24 HOURS · 365 DAYS</div>
-    <div class="t-main">24시간</div>
-    <div class="t-sub">바퀴벌레 긴급출동</div>
-    <div class="t-desc">전지역 즉시 출동 · 전문 방역 서비스</div>
-    <div class="t-line"></div>
-  </div>
-  <div onclick="goTo('admin-gate')" class="adm-ico">🔐 <span>관리자</span></div>
-  <div class="main-btns">
-    <div class="row gx-2">
-      <div class="col-6"><div class="mbtn" onclick="goTo('booking')">📅 예약하기</div></div>
-      <div class="col-6"><div class="mbtn" onclick="goTo('price')">💰 가격안내</div></div>
-      <div class="col-6"><div class="mbtn" onclick="goTo('my-booking')">📋 내 예약정보</div></div>
-      <div class="col-6"><div class="mbtn" onclick="goTo('about')">📢 서비스소개</div></div>
-      <div class="col-12"><div class="mbtn" onclick="goTo('area')" style="background:rgba(39,174,96,.18);border-color:rgba(39,174,96,.6);">📍 실시간 서비스 가능 지역</div></div>
-    </div>
-  </div>
-</div>
+// ── 상태(로그인 후) ───────────────────────────────────────────
+function fbComputeStats(bookings, users) {
+  var today = fbKstDayStart(Date.now());
+  var st = {today: 0, new: 0, assignedWait: 0, active: 0, doneToday: 0, done: 0, cancel: 0, total: 0};
+  Object.keys(bookings || {}).forEach(function(k) {
+    var b = bookings[k]; if (!b || typeof b !== 'object') return;
+    st.total++;
+    var s = b.status || '', created = b.createdAt || 0;
+    if (created >= today) st.today++;
+    if (s === '접수중') st.new++;
+    else if (s === '배정완료') st.assignedWait++;
+    else if (s === '수락됨' || s === '연락중' || s === '이동중' || s === '작업중') st.active++;
+    else if (s === '완료') { st.done++; if ((b.completedAt || created) >= today) st.doneToday++; }
+    else if (s === '취소') st.cancel++;
+  });
+  if (users) {
+    var comps = 0, act = 0;
+    Object.keys(users).forEach(function(k) {
+      var u = users[k];
+      if (u && typeof u === 'object' && u.role === 'company') { comps++; if (u.status === 'approved') act++; }
+    });
+    st.companies = comps; st.activeCompanies = act;
+  }
+  return st;
+}
+function fbCompanyAdmin(key, u) {
+  var out = {};
+  for (var f in u) out[f] = u[f];
+  out.key = key;
+  out.hasPassword = true;   // Firebase Auth 계정은 항상 비밀번호가 있다
+  return out;
+}
+function fbRecent(rows, limit) {
+  var items = [];
+  Object.keys(rows || {}).forEach(function(k) { if (rows[k] && typeof rows[k] === 'object') items.push([k, rows[k]]); });
+  items.sort(function(a, b){ return (b[1].createdAt || 0) - (a[1].createdAt || 0); });
+  var out = {};
+  items.slice(0, limit).forEach(function(ex){ out[ex[0]] = ex[1]; });
+  return out;
+}
+function fbLoadMasterState(me) {
+  return Promise.all([fbGet('bookings'), fbGet('users'), fbGet('public/notice'), fbGet('public/masterStatus')]).then(function(r) {
+    var allBk = r[0] || {}, users = r[1] || {}, notice = r[2], ms = r[3];
+    var companies = {};
+    Object.keys(users).forEach(function(k) {
+      var u = users[k];
+      if (u && typeof u === 'object' && u.role === 'company') companies[k] = fbCompanyAdmin(k, u);
+    });
+    var stats = fbComputeStats(allBk, users);
+    var state = {role: 'master', me: me, notice: notice, callStatus: (ms && ms.callStatus) || 'available',
+      companies: companies, bookings: fbRecent(allBk, 400), stats: stats};
+    return state;
+  });
+}
+function fbLoadCompanyState(uid, me) {
+  return fbGet('companyJobs/' + uid).then(function(idx) {
+    var ids = [];
+    Object.keys(idx || {}).forEach(function(bid) { if (idx[bid] === true || idx[bid]) ids.push(bid); });
+    return Promise.all(ids.map(function(bid) {
+      return fbGet('bookings/' + bid).then(function(b) {
+        if (!b || String(b.assignedTo || '') !== uid) return null;
+        return [bid, b];
+      }).catch(function(){ return null; });
+    }));
+  }).then(function(arr) {
+    var mine = {};
+    arr.forEach(function(x) { if (x) mine[x[0]] = x[1]; });
+    return {role: 'company', me: me, notice: null, bookings: fbRecent(mine, 400), stats: fbComputeStats(mine)};
+  });
+}
+function fbState() {
+  var u = AUTH.currentUser;
+  if (!u || u.isAnonymous) return Promise.reject(fbFail(401, '로그인이 필요합니다.'));
+  return fbProfileCheck(u).then(function(sess) {
+    if (!sess.ok) throw sess.err;
+    if (sess.user.role === 'master') {
+      return fbLoadMasterState(sess.user).then(function(st) {
+        fbMaybeMigrateLegacy();   // 옛 lookup 조회키 보완(마스터 세션에서 한 번, 멱등)
+        return {ok: true, state: st};
+      });
+    }
+    return fbLoadCompanyState(u.uid, sess.user).then(function(st) { return {ok: true, state: st}; });
+  }).catch(function(e){ throw fbWrap(e); });
+}
 
-<!-- 예약하기 -->
-<div id="s-booking" class="screen pg">
-  <div class="pg-ttl">📅 출동 예약</div>
-  <div class="mb-3">
-    <label class="form-label small text-muted">이름 *</label>
-    <!-- ★ IME 픽스: inputmode="text" + autocomplete 계열 끄기 -->
-    <input type="text" id="bk-name" class="form-control form-control-lg"
-      placeholder="홍길동"
-      inputmode="text"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="off"
-      spellcheck="false">
-  </div>
-  <div class="mb-3">
-    <label class="form-label small text-muted">연락처 *</label>
-    <input type="tel" id="bk-phone" class="form-control form-control-lg"
-      placeholder="010-0000-0000"
-      inputmode="tel"
-      autocomplete="off">
-  </div>
-  <div class="mb-3">
-    <label class="form-label small text-muted">출동 지역 선택 *</label>
-    <div id="bk-region-wrap" style="border:1px solid #dee2e6;border-radius:12px;overflow:hidden;">
-      <div onclick="toggleBkRegion()" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;cursor:pointer;">
-        <span id="bk-region-label" style="font-size:1rem;color:#6c757d;">지역을 선택하세요</span>
-        <span style="font-size:.8rem;color:#aaa;" id="bk-region-arrow">▼</span>
-      </div>
-      <div id="bk-region-list" style="display:none;padding:12px;background:#f8f9fa;max-height:260px;overflow-y:auto;"></div>
-    </div>
-    <input type="hidden" id="bk-region">
-  </div>
-  <div class="mb-3">
-    <label class="form-label small text-muted">세부 주소 *</label>
-    <!-- ★ IME 픽스 -->
-    <input type="text" id="bk-address" class="form-control form-control-lg"
-      placeholder="아파트명, 동/호수, 건물명 등"
-      inputmode="text"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="off"
-      spellcheck="false">
-  </div>
-  <div class="mb-3">
-    <label class="form-label small text-muted">평수 선택</label>
-    <select id="bk-size" class="form-select form-select-lg">
-      <option value="원룸 (10평 이하)">원룸 (10평 이하)</option>
-      <option value="투룸 (20평 이하)">투룸 (20평 이하)</option>
-      <option value="쓰리룸 (30평 이하)">쓰리룸 (30평 이하)</option>
-      <option value="30평대 (40평 이하)">30평대 (40평 이하)</option>
-      <option value="40평대 (50평 이하)">40평대 (50평 이하)</option>
-      <option value="50평 이상">50평 이상 (별도 문의)</option>
-    </select>
-  </div>
-  <div class="mb-3" style="background:#fff9db;padding:15px;border-radius:12px;border:1px solid #ffe066;">
-    <div class="form-check mb-2">
-      <input class="form-check-input" type="checkbox" id="bk-fac">
-      <label class="form-check-label fw-bold" for="bk-fac">🔧 시설보완 서비스 신청 (선택사항)</label>
-    </div>
-    <div style="font-size:.8rem;color:#555;line-height:1.8;padding-left:4px;">
-      <div>• 유입 경로 시설 진단</div>
-      <div>• 시설 문제 발견 시 고객에게 해결 방안 제시</div>
-      <div>• 구멍막음, 테이핑, 실리콘, 문풍지, 배수구 트랩 교체 등 유입 경로 차단</div>
-      <div style="margin-top:6px;color:#856404;font-weight:700;">💰 상황에 따라 일부 금액이 추가될 수 있습니다 (1~3만원 예상)</div>
-      <div style="color:#999;font-size:.75rem;margin-top:2px;">* 간단한 테이핑 등 소규모 작업은 무료로 진행될 수 있습니다</div>
-    </div>
-  </div>
-  <div class="mb-3">
-    <label class="form-label small text-muted">요청사항 (선택)</label>
-    <!-- ★ IME 픽스: textarea에 핵심 속성 추가 -->
-    <textarea id="bk-memo" class="form-control" rows="3"
-      placeholder="추가 요청사항"
-      inputmode="text"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="off"
-      spellcheck="false"></textarea>
-  </div>
-  <div class="ybox text-center">⚠️ <b>노쇼방지 선납금</b> · 오후 10시 이전: 2만원 / 오후 10시 이후: 3만원</div>
-  <button class="btn btn-dark w-100" style="border-radius:12px;padding:14px;font-weight:700;margin-bottom:10px;" onclick="submitBooking()">예약 신청하기</button>
-  <button class="btn btn-light w-100" style="border-radius:12px;padding:14px;font-weight:700;" onclick="goTo('main')">뒤로가기</button>
-</div>
+// 옛 Firebase 버전의 lookup(요약만 있음)을 새 화면이 읽을 수 있게 보완한다.
+//   · 이미 view 가 있는 항목은 건드리지 않는다(덮어쓰지 않음).
+//   · 예약 내용은 그대로 두고 lookup 에 화면용 view 와 phoneHash 만 추가한다.
+function fbMaybeMigrateLegacy() {
+  if (window.__FB_MIGRATING) return;
+  window.__FB_MIGRATING = true;
+  Promise.all([fbGet('bookings'), fbGet('lookup')]).then(function(r) {
+    var bookings = r[0] || {}, lookups = r[1] || {}, paths = {}, n = 0;
+    Object.keys(lookups).forEach(function(code) {
+      var lk = lookups[code];
+      if (!lk || typeof lk !== 'object' || (lk.view && lk.view.code)) return;
+      var b = bookings[lk.bid];
+      if (!b || typeof b !== 'object') return;
+      var b2 = Object.assign({}, b, {code: code});
+      paths['lookup/' + code + '/code'] = code;
+      paths['lookup/' + code + '/view'] = fbBuildView(b2);
+      if (b.phone) {
+        if (!lk.phoneHash) paths['lookup/' + code + '/phoneHash'] = fbPhoneHash(code, b.phone);
+        paths['lookup/' + code + '/phoneTail'] = fbDigits(b.phone).slice(-4);
+      }
+      paths['lookup/' + code + '/updatedAt'] = Date.now();
+      n++;
+    });
+    if (!n) return;
+    return DB.ref().update(paths);
+  }).catch(function(){}).then(function(){ window.__FB_MIGRATING = false; });
+}
 
-<!-- 가격안내 -->
-<div id="s-price" class="screen pg">
-  <div class="pg-ttl">💰 서비스 가격표</div>
-  <div class="ybox text-center">⚠️ <b>노쇼방지 선납금</b> · 오후 10시 이전: 2만원 / 오후 10시 이후: 3만원</div>
-  <table class="ptbl">
-    <thead><tr><th>구분</th><th>오후 10시 이전</th><th>오후 10시 이후</th></tr></thead>
-    <tbody>
-      <tr><td>10평 이하</td><td class="pb">80,000원</td><td class="pr">120,000원</td></tr>
-      <tr><td>20평 이하</td><td class="pb">90,000원</td><td class="pr">140,000원</td></tr>
-      <tr><td>30평 이하</td><td class="pb">110,000원</td><td class="pr">160,000원</td></tr>
-      <tr><td>40평 이하</td><td class="pb">130,000원</td><td class="pr">180,000원</td></tr>
-      <tr><td>50평 이하</td><td class="pb">150,000원</td><td class="pr">200,000원</td></tr>
-      <tr style="background:#fff5f5;"><td style="text-align:left;padding-left:10px;">🪳 독일바퀴</td><td colspan="2" style="color:#e03131;font-weight:700;">별도 문의</td></tr>
-    </tbody>
-  </table>
-  <div style="background:#fff9db;border:1px solid #ffe066;border-radius:12px;padding:14px;margin-bottom:16px;">
-    <div style="font-weight:700;font-size:.9rem;margin-bottom:8px;">🔧 시설보완 서비스 (선택사항)</div>
-    <div style="font-size:.82rem;color:#555;line-height:1.85;">
-      <div>① 유입 경로 시설 진단</div>
-      <div>② 시설 문제 발견 시 고객에게 해결 방안 제시</div>
-      <div>③ 구멍막음·테이핑·실리콘·문풍지·배수구 트랩 교체 등 유입 경로 차단</div>
-    </div>
-    <div style="margin-top:8px;background:#fff3cd;border-radius:8px;padding:8px 12px;font-size:.8rem;color:#856404;font-weight:700;">
-      💰 상황에 따라 추가 비용 발생 (1~3만원 예상)<br>
-      <span style="font-weight:400;">간단한 테이핑 등 소규모 작업은 무료로 진행될 수 있습니다</span>
-    </div>
-  </div>
-  <button class="btn btn-light w-100" style="border-radius:12px;padding:14px;font-weight:700;" onclick="goTo('main')">뒤로가기</button>
-</div>
+// ── 마스터: 공지·통화상태 ──────────────────────────────────────
+function fbAfterMutation() { return fbState().then(function(res){ return {ok: true, state: res.state}; }); }
+function fbAdminNotice(body) {
+  return fbRequireMaster().then(function() {
+    return fbGet('public/notice').then(function(cur) {
+      cur = cur || {};
+      var text = fbClean(body.text !== undefined ? body.text : (cur.text || ''), 2000);
+      var enabled = body.enabled !== undefined ? !!body.enabled : (cur.enabled !== false);
+      return DB.ref('public/notice').set({text: text, enabled: enabled, updatedAt: Date.now()});
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+function fbAdminCallStatus(body) {
+  var st = fbClean(body.status, 16);
+  if (st !== 'available' && st !== 'busy') return Promise.reject(fbFail(400, '상태가 올바르지 않습니다.'));
+  return fbRequireMaster().then(function() {
+    return DB.ref('public/masterStatus').set({callStatus: st, updatedAt: Date.now()});
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
 
-<!-- 내 예약 -->
-<div id="s-my-booking" class="screen pg">
-  <div class="pg-ttl">📋 내 예약 현황</div>
-  <div class="mb-2 d-flex gap-2">
-    <!-- ★ IME 픽스 -->
-    <input type="tel" id="srch-phone" class="form-control form-control-lg"
-      placeholder="예약번호 4자리 (예: 1234)"
-      inputmode="tel"
-      autocomplete="off">
-    <button class="btn btn-dark px-4" style="border-radius:12px;white-space:nowrap;" onclick="loadMyBk()">조회</button>
-  </div>
-  <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.8rem;color:#856404;">
-    ⚠️ <b>조회 버튼을 눌러야</b> 최신 정보로 업데이트됩니다.<br>
-    이 기기에서 접수한 예약은 상세까지 보이고, 다른 기기에서는 <b>예약번호</b>로 진행 상태만 확인할 수 있습니다.<br>
-    콜이 접수되면 담당 작업자가 직접 연락드립니다. 😊
-  </div>
-  <div id="my-bk-list"><div class="empty"><p>예약번호 4자리를 입력하고 조회하세요</p></div></div>
-  <button class="btn btn-light w-100" style="border-radius:12px;padding:14px;font-weight:700;margin-top:16px;" onclick="goTo('main')">뒤로가기</button>
-</div>
+// ── 마스터: 검증 업체 관리 ────────────────────────────────────
+function fbCleanAreas(raw) {
+  var out = [];
+  if (typeof raw === 'string') raw = raw.replace(/\n/g, ',').split(',');
+  if (!Array.isArray(raw)) return out;
+  raw.forEach(function(a) {
+    a = fbClean(a, 40);
+    if (a && out.indexOf(a) < 0 && out.length < 100) out.push(a);
+  });
+  return out;
+}
+function fbPublicCompany(prof) {
+  return {name: prof.name || '업체', owner: prof.owner || '', area: (prof.areas || []).join(', '),
+    areas: prof.areas || [], updatedAt: Date.now()};
+}
+// 보조 Firebase App 으로 새 업체 Auth 계정을 만든다(마스터 세션은 그대로 유지).
+function fbSecondaryApp() {
+  var appName = 'secondary-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+  var sec = firebase.initializeApp(FB_CONFIG, appName);
+  var sa = sec.auth();
+  if (typeof window !== 'undefined' && window.__FB_EMULATOR && window.__FB_EMULATOR.auth) {
+    try { sa.useEmulator(window.__FB_EMULATOR.auth); } catch (e) {}
+  }
+  return {app: sec, auth: sa};
+}
+function fbAdminCompanyCreate(body) {
+  var name = fbClean(body.name, 60), owner = fbClean(body.owner, 40);
+  var phone = fbClean(body.phone, 20), uid = fbClean(body.id, 20).toLowerCase();
+  var pw = String(body.password || ''), areas = fbCleanAreas(body.areas);
+  if (!name) return Promise.reject(fbFail(400, '업체명을 입력하세요.'));
+  if (!(8 <= fbDigits(phone).length && fbDigits(phone).length <= 15)) return Promise.reject(fbFail(400, '업체 연락처를 확인해 주세요.'));
+  if (!/^[a-z0-9_.-]{3,20}$/.test(uid)) return Promise.reject(fbFail(400, '아이디는 영문·숫자 3~20자로 정해 주세요.'));
+  if (!areas.length) return Promise.reject(fbFail(400, '활동 지역을 하나 이상 선택하세요.'));
+  if (!pw || pw.length < 6) return Promise.reject(fbFail(400, '초기 비밀번호는 6자 이상이어야 합니다.'));
+  if (pw.length > 72) return Promise.reject(fbFail(400, '비밀번호는 72자 이하여야 합니다.'));
+  var sec = null, newUid = null;
+  return fbRequireMaster().then(function() {
+    return fbGet('users').then(function(users) {
+      var dup = false;
+      Object.keys(users || {}).forEach(function(k) {
+        var x = users[k];
+        if (x && typeof x === 'object' && String(x.id || '').toLowerCase() === uid) dup = true;
+      });
+      if (dup) throw fbFail(409, '이미 사용 중인 아이디입니다.');
+      sec = fbSecondaryApp();
+      return sec.auth.createUserWithEmailAndPassword(fbLoginEmail(uid), pw).then(function(cred) {
+        newUid = cred.user.uid;
+        var now = Date.now();
+        var prof = {id: uid, name: name, owner: owner, phone: phone, areas: areas, area: areas.join(', '),
+          role: 'company', status: 'approved', verified: true, workerStatus: '가능', createdAt: now, updatedAt: now};
+        var paths = {};
+        paths['users/' + newUid] = prof;
+        paths['roles/' + newUid] = 'company';
+        paths['public/companies/' + newUid] = fbPublicCompany(prof);
+        return DB.ref().update(paths).catch(function(e) {
+          // DB 기록 실패 시 방금 만든 Auth 계정을 되돌린다
+          var cu = sec.auth.currentUser;
+          if (cu) return cu.delete().catch(function(){}).then(function(){ throw e; });
+          throw e;
+        });
+      });
+    });
+  }).then(function() {
+    if (sec) return sec.app.delete().catch(function(){});
+  }, function(e) {
+    if (sec) return sec.app.delete().catch(function(){}).then(function(){ throw e; });
+    throw e;
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+function fbAdminCompanyUpdate(key, body) {
+  return fbRequireMaster().then(function() {
+    return fbGet('users/' + key).then(function(u) {
+      if (!u || u.role !== 'company') throw fbFail(404, '업체를 찾을 수 없습니다.');
+      var paths = {}, now = Date.now();
+      if (body.name !== undefined) {
+        var name = fbClean(body.name, 60); if (!name) throw fbFail(400, '업체명을 입력하세요.');
+        u.name = name; paths['users/' + key + '/name'] = name;
+      }
+      if (body.owner !== undefined) { u.owner = fbClean(body.owner, 40); paths['users/' + key + '/owner'] = u.owner; }
+      if (body.phone !== undefined) {
+        var phone = fbClean(body.phone, 20);
+        if (!(8 <= fbDigits(phone).length && fbDigits(phone).length <= 15)) throw fbFail(400, '업체 연락처를 확인해 주세요.');
+        u.phone = phone; paths['users/' + key + '/phone'] = phone;
+      }
+      if (body.areas !== undefined) {
+        var areas = fbCleanAreas(body.areas);
+        if (!areas.length) throw fbFail(400, '활동 지역을 하나 이상 선택하세요.');
+        u.areas = areas; u.area = areas.join(', ');
+        paths['users/' + key + '/areas'] = areas;
+        paths['users/' + key + '/area'] = u.area;
+      }
+      paths['users/' + key + '/updatedAt'] = now;
+      if (u.status === 'approved') paths['public/companies/' + key] = fbPublicCompany(u);
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+function fbAdminCompanyStatus(key, body) {
+  var status = fbClean(body.status, 16);
+  if (status !== 'approved' && status !== 'suspended') return Promise.reject(fbFail(400, '상태가 올바르지 않습니다.'));
+  return fbRequireMaster().then(function() {
+    return fbGet('users/' + key).then(function(u) {
+      if (!u || u.role !== 'company') throw fbFail(404, '업체를 찾을 수 없습니다.');
+      var paths = {}, now = Date.now();
+      paths['users/' + key + '/status'] = status;
+      paths['users/' + key + '/verified'] = true;
+      paths['users/' + key + '/updatedAt'] = now;
+      if (status === 'approved') {
+        u.status = 'approved';
+        paths['public/companies/' + key] = fbPublicCompany(u);
+      } else {
+        paths['public/companies/' + key] = null;
+      }
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+// 마스터의 업체 비밀번호 재설정.
+//   클라이언트 SDK 제약상 남의 Auth 비밀번호는 바꿀 수 없다 → 보조 App 으로 그 업체가
+//   알고 있는 '현재 비밀번호'로 로그인한 뒤 새 비밀번호로 바꾼다(기존 비밀번호를 모르면 불가).
+function fbAdminCompanyPassword(key, body) {
+  var cur = String(body.current || ''), pw = String(body.password || '');
+  if (!cur) return Promise.reject(fbFail(400, '현재 비밀번호를 입력하세요.'));
+  if (!pw || pw.length < 6) return Promise.reject(fbFail(400, '새 비밀번호는 6자 이상이어야 합니다.'));
+  if (pw.length > 72) return Promise.reject(fbFail(400, '비밀번호는 72자 이하여야 합니다.'));
+  var sec = null;
+  return fbRequireMaster().then(function() {
+    return fbGet('users/' + key).then(function(u) {
+      if (!u || u.role !== 'company') throw fbFail(404, '업체를 찾을 수 없습니다.');
+      sec = fbSecondaryApp();
+      return sec.auth.signInWithEmailAndPassword(fbLoginEmail(u.id), cur).then(function(cred) {
+        return cred.user.updatePassword(pw);
+      }).catch(function(e) {
+        if (e && (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential' || e.code === 'auth/invalid-login-credentials'))
+          throw fbFail(403, '현재 비밀번호가 맞지 않습니다. 업체가 이미 비밀번호를 바꿨다면 업체가 직접 변경해야 합니다.');
+        throw e;
+      });
+    });
+  }).then(function() {
+    if (sec) return sec.app.delete().catch(function(){});
+    return {ok: true};
+  }, function(e) {
+    if (sec) return sec.app.delete().catch(function(){}).then(function(){ throw e; });
+    throw e;
+  }).catch(function(e){ throw fbWrap(e); });
+}
+function fbAdminCompanyDelete(key) {
+  return fbRequireMaster().then(function() {
+    return Promise.all([fbGet('users/' + key), fbGet('bookings')]).then(function(r) {
+      var u = r[0], bookings = r[1] || {};
+      if (!u || u.role !== 'company') throw fbFail(404, '업체를 찾을 수 없습니다.');
+      var active = 0;
+      Object.keys(bookings).forEach(function(bid) {
+        var b = bookings[bid];
+        if (b && typeof b === 'object' && String(b.assignedTo || '') === String(key) && FB_ACTIVE.indexOf(b.status) >= 0) active++;
+      });
+      if (active) throw fbFail(409, '진행 중인 배정이 ' + active + '건 있어 삭제할 수 없습니다. 먼저 배정을 해제하세요.');
+      var paths = {};
+      paths['users/' + key] = null;
+      paths['roles/' + key] = null;
+      paths['public/companies/' + key] = null;
+      paths['companyJobs/' + key] = null;
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
 
-<!-- 서비스소개 -->
-<div id="s-about" class="screen pg">
-  <div class="pg-ttl">📢 서비스 소개</div>
-  <div class="bluebox text-center">🛡️ [본사 보장제 정책]<br>불친절하거나 납득 못할 서비스 시 일부 또는 전액 환불 보장</div>
-  <div class="p-4 bg-dark text-white rounded-4 mb-3">
-    <div class="mb-2"><span style="background:#e74c3c;color:#fff;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;">PROFESSIONAL</span></div>
-    <h6 class="fw-bold mb-2">🏢 검증된 전문 업체만 엄선합니다</h6>
-    <p class="small lh-lg mb-0" style="opacity:.85;">저희 플랫폼의 대표는 방역 업계에서 오랜 현장 경력을 보유한 전문가입니다. 검증된 업체만을 엄격히 선별하여 서비스를 제공하고 있습니다.</p>
-  </div>
-  <div style="background:#f8f9fa;border:1px solid #eee;border-radius:14px;padding:16px;margin-bottom:14px;">
-    <div style="font-weight:700;font-size:.95rem;margin-bottom:12px;">🪳 기본 서비스 진행</div>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;align-items:flex-start;gap:10px;">
-        <span style="background:#e74c3c;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;">1</span>
-        <div style="font-size:.84rem;color:#333;line-height:1.6;"><b>살충제 작업</b><br><span style="color:#666;">배수구·싱크대·출입문 등 실내 주요 유입 경로에 전문 살충제 작업</span></div>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:10px;">
-        <span style="background:#e74c3c;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;">2</span>
-        <div style="font-size:.84rem;color:#333;line-height:1.6;"><b>전용 약제 투약</b><br><span style="color:#666;">바퀴벌레 발견 주변에 전문 베이트제(먹이형 약제) 투약</span></div>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:10px;">
-        <span style="background:#e74c3c;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;">3</span>
-        <div style="font-size:.84rem;color:#333;line-height:1.6;"><b>모니터링 트랩 설치</b><br><span style="color:#666;">가정 내 곳곳에 해충 모니터링 트랩 설치</span></div>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:10px;">
-        <span style="background:#e74c3c;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;">4</span>
-        <div style="font-size:.84rem;color:#333;line-height:1.6;"><b>박멸 및 서식 방지</b><br><span style="color:#666;">기존 개체 박멸 및 내부 서식 재발 방지 처리</span></div>
-      </div>
-    </div>
-  </div>
-  <div style="background:#e3f2fd;border:1px solid #90caf9;border-radius:12px;padding:15px;margin-bottom:14px;">
-    <h6 style="color:#1565c0;font-weight:700;font-size:.9rem;margin-bottom:8px;">📋 예약 후 진행 안내</h6>
-    <p style="font-size:.83rem;color:#333;line-height:1.9;margin:0;">
-      ① 예약 접수 시 대기 중인 작업자에게 알림이 전달됩니다.<br>
-      ② <b>담당 작업자가 직접 연락</b>을 드리며, 연락 시 <b>도착 예정 시간</b>을 안내드립니다.<br>
-      ③ <b>내 예약정보</b>에서 작업자 연락처를 확인하실 수 있습니다.
-    </p>
-  </div>
-  <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:15px;margin-bottom:14px;">
-    <h6 style="color:#e65100;font-weight:700;font-size:.9rem;margin-bottom:8px;">⚠️ 이용 전 꼭 확인해 주세요</h6>
-    <p style="font-size:.83rem;color:#555;line-height:1.9;margin:0;">
-      • 예약 전 <b>📍 실시간 서비스 가능 지역</b>을 반드시 확인해 주세요.<br>
-      • 상황에 따라 <b>이동 시간 포함 1시간 이상 소요</b>될 수 있습니다.<br>
-      • 다른 예약이 먼저 잡혀 있거나 해당 지역 작업자가 없는 경우 <b>콜이 잡히지 않을 수 있습니다.</b><br>
-      • 콜이 잡히지 않을 경우 <b>다른 시간대에 다시 시도하시거나 타 업체를 알아보시기 바랍니다.</b>
-    </p>
-  </div>
-  <div style="background:#fff9db;border:1px solid #ffe066;border-radius:14px;padding:16px;margin-bottom:14px;">
-    <div style="font-weight:700;font-size:.95rem;margin-bottom:10px;">🔧 시설보완 서비스란?</div>
-    <div style="font-size:.83rem;color:#555;line-height:1.9;">
-      <div>① 유입 경로 시설 진단</div>
-      <div>② 시설 문제 발견 시 고객에게 해결 방안 제시</div>
-      <div>③ 구멍막음·테이핑·실리콘·문풍지·배수구 트랩 교체 등 유입 경로 차단</div>
-    </div>
-    <div style="margin-top:10px;background:#fff3cd;border-radius:8px;padding:9px 12px;font-size:.8rem;color:#856404;">
-      💰 <b>선택사항</b> · 상황에 따라 <b>1~3만원 예상</b> 추가 비용이 발생할 수 있습니다<br>
-      <span style="color:#888;">간단한 테이핑 등 소규모 작업은 무료로 진행될 수 있습니다</span>
-    </div>
-  </div>
-  <div class="rbox">
-    <h6>📢 방역 전 필수 안내사항</h6>
-    <p>• 바퀴벌레는 어디든 들어갈 수 있어 시야에 없는 경우 못 잡을 수도 있습니다.<br><br>
-    • 작업을 받는다고 한 마리도 안 보인다는 의미는 아니며, 유입 경로 차단, 전용 약제 작업 등으로 최대한 덜 보이고 내부 서식을 못 하게 막는 작업입니다.<br><br>
-    • 개체가 너무 많거나 건물 문제가 심각한 경우 추가 작업이 필요할 수 있습니다.</p>
-  </div>
-  <!-- 출동대기 명단 -->
-  <div style="border:1px solid #eee;border-radius:14px;overflow:hidden;margin-bottom:16px;">
-    <div onclick="toggleEl('pub-wk-list')" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f8f9fa;cursor:pointer;">
-      <div style="font-weight:700;font-size:.95rem;">⚡ 실시간 출동대기 명단</div>
-      <span style="font-size:.8rem;color:#aaa;" id="pub-wk-arrow">펼치기 ▼</span>
-    </div>
-    <div id="pub-wk-list" style="display:none;padding:12px;"></div>
-  </div>
-  <!-- 사업자등록증 -->
-  <div style="border:1px solid #eee;border-radius:14px;overflow:hidden;margin-bottom:16px;">
-    <div onclick="toggleEl('biz-wrap')" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f8f9fa;cursor:pointer;">
-      <div style="font-weight:700;font-size:.95rem;">🏢 등록 업체 사업자 확인</div>
-      <span style="font-size:.8rem;color:#aaa;" id="biz-arrow">펼치기 ▼</span>
-    </div>
-    <div id="biz-wrap" style="display:none;padding:14px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f8f9fa;border-radius:12px;margin-bottom:10px;">
-        <div>
-          <div style="font-weight:700;font-size:.9rem;">이서아빠해충방역</div>
-          <div style="font-size:.75rem;color:#888;margin-top:2px;">등록 업체</div>
-        </div>
-        <button onclick="toggleEl('biz-img-wrap')" style="background:#212529;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-size:.8rem;font-weight:700;cursor:pointer;">사업자등록증 보기</button>
-      </div>
-      <div id="biz-img-wrap" style="display:none;text-align:center;">
-        <img src="biz.jpg" alt="사업자등록증" style="width:100%;max-width:500px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.1);" onerror="this.parentElement.innerHTML='<div style=&quot;padding:20px;color:#aaa;font-size:.85rem;&quot;>이미지를 불러올 수 없습니다.<br>biz.jpg 파일을 같은 경로에 넣어주세요.</div>'">
-      </div>
-    </div>
-  </div>
-  <!-- 플랫폼 대표 연락처 -->
-  <div style="border:1px solid #eee;border-radius:14px;overflow:hidden;margin-bottom:16px;">
-    <div onclick="toggleEl('master-contact-wrap')" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f8f9fa;cursor:pointer;">
-      <div style="font-weight:700;font-size:.95rem;">📞 플랫폼 대표 연락처</div>
-      <span style="font-size:.8rem;color:#aaa;" id="master-contact-arrow">펼치기 ▼</span>
-    </div>
-    <div id="master-contact-wrap" style="display:none;padding:16px;">
-      <div id="master-call-status-pub" style="margin-bottom:12px;padding:10px 14px;border-radius:10px;font-size:.85rem;font-weight:700;">⏳ 로딩중...</div>
-      <a href="tel:01025895746" style="display:block;background:#212529;color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:1rem;text-decoration:none;">📞 01025895746 전화하기</a>
-      <p style="font-size:.78rem;color:#999;margin-top:10px;margin-bottom:0;text-align:center;">통화불가 시간: 오후 10시 ~ 오전 10시</p>
-    </div>
-  </div>
-  <button class="btn btn-light w-100" style="border-radius:12px;padding:14px;font-weight:700;" onclick="goTo('main')">뒤로가기</button>
-</div>
+// ── 마스터: 배정·상태·삭제 ────────────────────────────────────
+function fbHistPush(b, status, by, note) {
+  var h = Array.isArray(b.history) ? b.history.slice() : [];
+  var it = {status: status, at: Date.now(), by: by};
+  if (note) it.note = note;
+  h.push(it);
+  if (h.length > 60) h = h.slice(-60);
+  return h;
+}
+function fbAdminAssign(body) {
+  var bk = fbClean(body.booking, 80), coKey = fbClean(body.company, 80);
+  return fbRequireMaster().then(function() {
+    return Promise.all([fbGet('bookings/' + bk), fbGet('users/' + coKey)]).then(function(r) {
+      var b = r[0], co = r[1];
+      if (!b) throw fbFail(404, '예약을 찾을 수 없습니다.');
+      if (b.status === '완료' || b.status === '취소') throw fbFail(400, '완료·취소된 신청은 배정할 수 없습니다.');
+      if (!co || co.role !== 'company' || co.status !== 'approved') throw fbFail(400, '활성 상태인 검증 업체를 선택하세요.');
+      var now = Date.now(), oldCo = b.assignedTo ? String(b.assignedTo) : '';
+      var coName = co.name || '업체';
+      var b2 = Object.assign({}, b, {assignedTo: coKey, companyName: coName, companyPhone: co.phone || '',
+        assignedAt: now, status: '배정완료', updatedAt: now});
+      delete b2.acceptedAt; delete b2.completedAt; delete b2.lastDecline;
+      b2.history = fbHistPush(b2, '배정완료', 'master', coName);
+      var paths = {};
+      paths['bookings/' + bk + '/assignedTo'] = coKey;
+      paths['bookings/' + bk + '/companyName'] = coName;
+      paths['bookings/' + bk + '/companyPhone'] = co.phone || '';
+      paths['bookings/' + bk + '/assignedAt'] = now;
+      paths['bookings/' + bk + '/status'] = '배정완료';
+      paths['bookings/' + bk + '/acceptedAt'] = null;
+      paths['bookings/' + bk + '/completedAt'] = null;
+      paths['bookings/' + bk + '/lastDecline'] = null;
+      paths['bookings/' + bk + '/history'] = b2.history;
+      paths['bookings/' + bk + '/updatedAt'] = now;
+      paths['companyJobs/' + coKey + '/' + bk] = true;
+      if (oldCo && oldCo !== coKey) paths['companyJobs/' + oldCo + '/' + bk] = null;
+      if (b.code) {
+        paths['lookup/' + b.code + '/status'] = '배정완료';
+        paths['lookup/' + b.code + '/view'] = fbBuildView(b2);
+        paths['lookup/' + b.code + '/updatedAt'] = now;
+      }
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+function fbAdminUnassign(body) {
+  var bk = fbClean(body.booking, 80);
+  return fbRequireMaster().then(function() {
+    return fbGet('bookings/' + bk).then(function(b) {
+      if (!b) throw fbFail(404, '예약을 찾을 수 없습니다.');
+      if (FB_ACTIVE.indexOf(b.status) < 0) throw fbFail(400, '진행 중인 배정만 해제할 수 있습니다.');
+      var now = Date.now(), oldCo = b.assignedTo ? String(b.assignedTo) : '';
+      var b2 = Object.assign({}, b, {status: '접수중', updatedAt: now});
+      delete b2.assignedTo; delete b2.companyName; delete b2.companyPhone; delete b2.assignedAt; delete b2.acceptedAt;
+      b2.history = fbHistPush(b2, '접수중', 'master', '배정 해제');
+      var paths = {};
+      paths['bookings/' + bk + '/assignedTo'] = null;
+      paths['bookings/' + bk + '/companyName'] = null;
+      paths['bookings/' + bk + '/companyPhone'] = null;
+      paths['bookings/' + bk + '/assignedAt'] = null;
+      paths['bookings/' + bk + '/acceptedAt'] = null;
+      paths['bookings/' + bk + '/status'] = '접수중';
+      paths['bookings/' + bk + '/history'] = b2.history;
+      paths['bookings/' + bk + '/updatedAt'] = now;
+      if (oldCo) paths['companyJobs/' + oldCo + '/' + bk] = null;
+      if (b.code) {
+        paths['lookup/' + b.code + '/status'] = '접수중';
+        paths['lookup/' + b.code + '/view'] = fbBuildView(b2);
+        paths['lookup/' + b.code + '/updatedAt'] = now;
+      }
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+function fbAdminBookingStatus(bk, body) {
+  var want = fbClean(body.status, 16);
+  if (FB_STATUSES.indexOf(want) < 0) return Promise.reject(fbFail(400, '상태가 올바르지 않습니다.'));
+  return fbRequireMaster().then(function() {
+    return fbGet('bookings/' + bk).then(function(b) {
+      if (!b) throw fbFail(404, '예약을 찾을 수 없습니다.');
+      if (want === '배정완료' && !b.assignedTo) throw fbFail(400, '먼저 업체를 배정하세요.');
+      var now = Date.now(), oldCo = b.assignedTo ? String(b.assignedTo) : '';
+      var b2 = Object.assign({}, b, {status: want, updatedAt: now});
+      var paths = {};
+      paths['bookings/' + bk + '/status'] = want;
+      paths['bookings/' + bk + '/updatedAt'] = now;
+      if (want === '접수중') {
+        delete b2.assignedTo; delete b2.companyName; delete b2.companyPhone; delete b2.assignedAt; delete b2.acceptedAt;
+        paths['bookings/' + bk + '/assignedTo'] = null;
+        paths['bookings/' + bk + '/companyName'] = null;
+        paths['bookings/' + bk + '/companyPhone'] = null;
+        paths['bookings/' + bk + '/assignedAt'] = null;
+        paths['bookings/' + bk + '/acceptedAt'] = null;
+        if (oldCo) paths['companyJobs/' + oldCo + '/' + bk] = null;
+      }
+      if (want === '수락됨' && !b.acceptedAt) { b2.acceptedAt = now; paths['bookings/' + bk + '/acceptedAt'] = now; }
+      if (want === '완료') { b2.completedAt = now; paths['bookings/' + bk + '/completedAt'] = now; }
+      b2.history = fbHistPush(b2, want, 'master');
+      paths['bookings/' + bk + '/history'] = b2.history;
+      if (b.code) {
+        paths['lookup/' + b.code + '/status'] = want;
+        paths['lookup/' + b.code + '/view'] = fbBuildView(b2);
+        paths['lookup/' + b.code + '/updatedAt'] = now;
+      }
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+function fbAdminBookingDelete(bk) {
+  return fbRequireMaster().then(function() {
+    return fbGet('bookings/' + bk).then(function(b) {
+      if (!b) throw fbFail(404, '예약을 찾을 수 없습니다.');
+      var paths = {};
+      paths['bookings/' + bk] = null;
+      if (b.code) paths['lookup/' + b.code] = null;
+      if (b.assignedTo) paths['companyJobs/' + b.assignedTo + '/' + bk] = null;
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
 
-<!-- 실시간 서비스 가능 지역 -->
-<div id="s-area" class="screen pg" style="padding:16px 16px 80px;">
-  <div class="pg-ttl">📍 실시간 서비스 가능 지역</div>
-  <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.83rem;color:#2e7d32;">
-    🟢 현재 <b id="area-avail-cnt">-</b>명 대기중 · 즉시 출동 가능
-  </div>
-  <div style="display:flex;gap:10px;align-items:flex-start;">
-    <div style="width:42%;flex-shrink:0;">
-      <div id="area-region-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-    </div>
-    <div style="flex:1;background:#f0f7f0;border-radius:14px;padding:12px;min-height:400px;position:relative;">
-      <div id="area-map-view">
-        <div style="text-align:center;padding:40px 10px;color:#aaa;font-size:.82rem;">← 지역을 선택하세요</div>
-      </div>
-    </div>
-  </div>
-  <button class="btn btn-light w-100" style="border-radius:12px;padding:14px;font-weight:700;margin-top:16px;" onclick="goTo('main')">뒤로가기</button>
-</div>
+// ── 검증 업체: 배정된 일 상태 진행 / 수락 불가 ─────────────────
+function fbCompanyStatus(bk, body) {
+  var want = fbClean(body.status, 16);
+  return fbRequireCompany().then(function(cp) {
+    return fbGet('bookings/' + bk).then(function(b) {
+      if (!b || String(b.assignedTo || '') !== cp.uid) throw fbFail(404, '배정된 작업을 찾을 수 없습니다.');
+      var nxt = FB_COMPANY_NEXT[b.status];
+      if (!nxt) throw fbFail(400, '이미 끝난 작업입니다.');
+      if (want !== nxt) throw fbFail(400, "지금 상태에서는 '" + nxt + "'로만 바꿀 수 있습니다.");
+      var now = Date.now();
+      var b2 = Object.assign({}, b, {status: want, updatedAt: now});
+      var paths = {};
+      paths['bookings/' + bk + '/status'] = want;
+      paths['bookings/' + bk + '/updatedAt'] = now;
+      if (want === '수락됨') { b2.acceptedAt = now; paths['bookings/' + bk + '/acceptedAt'] = now; }
+      if (want === '완료') { b2.completedAt = now; paths['bookings/' + bk + '/completedAt'] = now; }
+      b2.history = fbHistPush(b2, want, cp.prof.name || '업체');
+      paths['bookings/' + bk + '/history'] = b2.history;
+      if (b.code) {
+        paths['lookup/' + b.code + '/status'] = want;
+        paths['lookup/' + b.code + '/updatedAt'] = now;
+        paths['lookup/' + b.code + '/view/status'] = want;
+      }
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
+function fbCompanyDecline(bk, body) {
+  var reason = fbClean(body && body.reason, 200);
+  return fbRequireCompany().then(function(cp) {
+    return fbGet('bookings/' + bk).then(function(b) {
+      if (!b || String(b.assignedTo || '') !== cp.uid) throw fbFail(404, '배정된 작업을 찾을 수 없습니다.');
+      if (b.status !== '배정완료') throw fbFail(400, '수락 전 상태에서만 되돌릴 수 있습니다.');
+      var now = Date.now(), name = cp.prof.name || '업체';
+      var b2 = Object.assign({}, b, {status: '접수중', updatedAt: now});
+      delete b2.assignedTo; delete b2.companyName; delete b2.companyPhone; delete b2.assignedAt; delete b2.acceptedAt;
+      b2.lastDecline = {by: name, at: now, reason: reason};
+      b2.history = fbHistPush(b2, '접수중', name, '수락 불가' + (reason ? ': ' + reason : ''));
+      var paths = {};
+      paths['bookings/' + bk + '/status'] = '접수중';
+      paths['bookings/' + bk + '/assignedTo'] = null;
+      paths['bookings/' + bk + '/companyName'] = null;
+      paths['bookings/' + bk + '/companyPhone'] = null;
+      paths['bookings/' + bk + '/assignedAt'] = null;
+      paths['bookings/' + bk + '/acceptedAt'] = null;
+      paths['bookings/' + bk + '/lastDecline'] = b2.lastDecline;
+      paths['bookings/' + bk + '/history'] = b2.history;
+      paths['bookings/' + bk + '/updatedAt'] = now;
+      paths['companyJobs/' + cp.uid + '/' + bk] = null;
+      if (b.code) {
+        paths['lookup/' + b.code + '/status'] = '접수중';
+        paths['lookup/' + b.code + '/updatedAt'] = now;
+        paths['lookup/' + b.code + '/view/status'] = '접수중';
+        paths['lookup/' + b.code + '/view/companyName'] = null;
+        paths['lookup/' + b.code + '/view/companyPhone'] = null;
+      }
+      return DB.ref().update(paths);
+    });
+  }).then(fbAfterMutation).catch(function(e){ throw fbWrap(e); });
+}
 
-<!-- 관리자 로그인 -->
-<div id="s-admin-gate" class="screen dark-pg">
-  <h2>🔐 로그인</h2>
-  <p>관리자 또는 작업자 계정으로 로그인하세요</p>
-  <p style="font-size:.72rem;color:rgba(255,255,255,.45);margin-top:-6px;">아이디·비밀번호는 Firebase 로그인으로 처리되며 비밀번호는 저장되지 않습니다</p>
-  <div class="lbox">
-    <div id="gate-msg" style="display:none;"></div>
-    <!-- ★ IME 픽스: 로그인 필드 -->
-    <input type="text" id="login-id" placeholder="아이디"
-      autocomplete="username"
-      inputmode="text"
-      autocorrect="off"
-      autocapitalize="off"
-      spellcheck="false">
-    <input type="password" id="login-pw" placeholder="비밀번호"
-      autocomplete="current-password"
-      inputmode="text">
-    <button class="red-btn" onclick="unlockAudio();doLogin()">로그인</button>
-    <hr style="border-color:rgba(255,255,255,.1);margin:18px 0;">
-    <p style="color:rgba(255,255,255,.5);font-size:.8rem;text-align:center;margin-bottom:10px;">작업자 가입 신청</p>
-    <button class="btn btn-outline-light w-100" style="border-radius:12px;" onclick="goTo('register')">신규 가입 신청하기</button>
-  </div>
-  <button class="btn btn-link text-secondary mt-3" onclick="goTo('main')">← 메인으로</button>
-</div>
+// ── 비밀번호 변경(본인) ────────────────────────────────────────
+function fbPasswordChange(body) {
+  var cur = String(body.current || ''), pw = String(body.password || '');
+  var u = AUTH.currentUser;
+  if (!u || u.isAnonymous) return Promise.reject(fbFail(401, '로그인이 필요합니다.'));
+  if (!pw || pw.length < 6) return Promise.reject(fbFail(400, '새 비밀번호는 6자 이상이어야 합니다.'));
+  var cred = firebase.auth.EmailAuthProvider.credential(u.email, cur);
+  return u.reauthenticateWithCredential(cred).then(function() {
+    return u.updatePassword(pw);
+  }).then(function() {
+    return {ok: true};
+  }).catch(function(e) {
+    if (e && (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential' || e.code === 'auth/invalid-login-credentials'))
+      return Promise.reject(fbFail(403, '현재 비밀번호가 틀렸습니다.'));
+    throw fbWrap(e);
+  });
+}
 
-<!-- 가입 신청 -->
-<div id="s-register" class="screen dark-pg">
-  <h2>📝 가입 신청</h2>
-  <p>관리자 승인 후 로그인 가능합니다</p>
-  <div class="lbox">
-    <!-- ★ IME 픽스: 가입 필드 전체 -->
-    <input type="text" id="reg-name" placeholder="이름 (실명)"
-      inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-    <input type="text" id="reg-id" placeholder="사용할 아이디"
-      inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-    <input type="password" id="reg-pw" placeholder="비밀번호"
-      inputmode="text" autocomplete="off">
-    <input type="tel" id="reg-phone" placeholder="연락처 (010-0000-0000)"
-      inputmode="tel" autocomplete="off">
-    <input type="text" id="reg-company" placeholder="소속 업체명 (선택)"
-      inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-    <input type="text" id="reg-area" placeholder="담당 지역 (예: 강남구, 서초구)"
-      inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-    <button class="red-btn" onclick="submitRegister()">가입 신청하기</button>
-  </div>
-  <button class="btn btn-link text-secondary mt-3" onclick="goTo('admin-gate')">← 로그인으로</button>
-</div>
+// ── api() 가 부르는 입구 ──────────────────────────────────────
+function FBAPI(path, body) {
+  var p = String(path || '').replace(/^\/+/, '');
+  body = (body && typeof body === 'object') ? body : {};
+  if (p === 'public') return fbPublic();
+  if (p === 'book') return fbBook(body);
+  if (p === 'lookup') return fbLookup(body);
+  if (p === 'login') return fbLogin(body);
+  if (p === 'logout') return fbLogout();
+  if (p === 'me') return fbMe();
+  if (p === 'state') return fbState();
+  if (p === 'password/change') return fbPasswordChange(body);
+  if (p === 'password/setup') return Promise.reject(fbFail(400, '이 구조에서는 비밀번호 설정 화면이 필요하지 않습니다.'));
+  if (p === 'admin/notice') return fbAdminNotice(body);
+  if (p === 'admin/callstatus') return fbAdminCallStatus(body);
+  if (p === 'admin/assign') return fbAdminAssign(body);
+  if (p === 'admin/unassign') return fbAdminUnassign(body);
+  if (p === 'admin/companies') return fbAdminCompanyCreate(body);
+  if (p.indexOf('admin/companies/') === 0) {
+    var seg = p.slice('admin/companies/'.length).split('/').map(decodeURIComponent);
+    var key = seg[0] || '';
+    if (seg.length === 1) return fbAdminCompanyUpdate(key, body);
+    if (seg[1] === 'status') return fbAdminCompanyStatus(key, body);
+    if (seg[1] === 'password') return fbAdminCompanyPassword(key, body);
+    if (seg[1] === 'delete') return fbAdminCompanyDelete(key);
+  }
+  if (p.indexOf('admin/booking/') === 0) {
+    var bs = p.slice('admin/booking/'.length).split('/').map(decodeURIComponent);
+    var bk = bs[0] || '';
+    if (bs[1] === 'status') return fbAdminBookingStatus(bk, body);
+    if (bs[1] === 'delete') return fbAdminBookingDelete(bk);
+  }
+  if (p.indexOf('company/booking/') === 0) {
+    var cs = p.slice('company/booking/'.length).split('/').map(decodeURIComponent);
+    var cbk = cs[0] || '';
+    if (cs[1] === 'status') return fbCompanyStatus(cbk, body);
+    if (cs[1] === 'decline') return fbCompanyDecline(cbk, body);
+  }
+  return Promise.reject(fbFail(404, '알 수 없는 요청입니다: ' + p));
+}
 
-<!-- 관리자 패널 -->
-<div id="s-admin" class="screen">
-  <div class="anav">
-    <div class="atab on" data-tab="t-call" onclick="showTab('t-call')">🚨 실시간콜 <span class="cbadge" id="call-badge">0</span></div>
-    <div class="atab" data-tab="t-bk" onclick="showTab('t-bk')">📋 예약관리</div>
-    <div class="atab" data-tab="t-wk" onclick="showTab('t-wk')">👷 작업자</div>
-    <div class="atab master-tab" data-tab="t-mem" onclick="showTab('t-mem')" style="display:none;">👥 회원관리</div>
-  </div>
+// ── 페이지가 처음 열릴 때: 저장된 로그인 세션(이메일 계정) 복원 ──
+function fbInitAuth() {
+  AUTH.onAuthStateChanged(function(u) {
+    var first = !FB_AUTH_SEEN;
+    FB_AUTH_SEEN = true;
+    if (!u) { return; }
+    if (u.isAnonymous) { return; }
+    if (FB_LOGIN_PENDING > 0) return;          // doLogin 이 직접 처리한다
+    if (FB_ENTERING_UID === u.uid) return;
+    if (ST.me && ST.me.key === u.uid && (ST.screen === 'admin' || ST.screen === 'company')) return;
+    FB_ENTERING_UID = u.uid;
+    fbProfileCheck(u).then(function(sess) {
+      if (!AUTH.currentUser || AUTH.currentUser.uid !== u.uid) return;
+      if (!sess.ok) {
+        return AUTH.signOut().then(function() {
+          if (ST.role) { ST.me = null; ST.role = null; ST.state = null; ST.stateJson = ''; ST.token = ''; NAV = []; show('home'); }
+        });
+      }
+      finishLogin(sess.user, 'firebase');
+    }).catch(function(){}).then(function() {
+      if (FB_ENTERING_UID === u.uid) FB_ENTERING_UID = null;
+    });
+  });
+}
 
-  <div id="t-dash" class="apg" style="display:none!important;">
-    <div class="sg">
-      <div class="sc"><div class="sn" id="st-today">-</div><div class="sl">오늘 예약</div></div>
-      <div class="sc"><div class="sn" id="st-pend">-</div><div class="sl">접수 대기</div></div>
-      <div class="sc"><div class="sn" id="st-ready">-</div><div class="sl">출동 가능</div></div>
-      <div class="sc"><div class="sn" id="st-total">-</div><div class="sl">전체 예약</div></div>
-    </div>
-    <div style="font-weight:700;font-size:.9rem;margin-bottom:10px;">🔔 최근 예약 5건</div>
-    <div id="dash-list"></div>
-    <hr>
-    <button class="btn btn-outline-danger w-100" style="border-radius:12px;padding:14px;font-weight:700;" onclick="doLogout()">로그아웃</button>
-  </div>
 
-  <!-- 실시간 콜 -->
-  <div id="t-call" class="apg on" style="padding:0;overflow-y:auto;">
-    <div id="worker-st-bar" class="st-bar">
-      <div style="font-size:.75rem;opacity:.6;margin-bottom:6px;">내 현재 상태</div>
-      <div id="my-st-label" style="font-size:1rem;font-weight:900;margin-bottom:12px;">⏳ 로딩중...</div>
-      <div>
-        <button class="ws-btn" data-st="대기중" onclick="setMyStatus('대기중')" style="background:#27ae60;">🟢 대기중</button>
-        <button class="ws-btn" data-st="연락중" onclick="setMyStatus('연락중')" style="background:#8e44ad;">📞 연락중</button>
-        <button class="ws-btn" data-st="이동중" onclick="setMyStatus('이동중')" style="background:#f39c12;">🚗 이동중</button>
-        <button class="ws-btn" data-st="작업중" onclick="setMyStatus('작업중')" style="background:#e74c3c;">🔴 작업중</button>
-        <button class="ws-btn" data-st="퇴근" onclick="setMyStatus('퇴근')" style="background:#555;">⚫ 퇴근</button>
-      </div>
-    </div>
-    <div id="master-call-bar" style="display:none;background:linear-gradient(135deg,#1a1a2e,#16213e);padding:14px 16px;color:#fff;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="font-size:.9rem;font-weight:900;">🚨 실시간 콜 모니터링</div>
-        <a href="tel:01025895746" style="background:rgba(255,255,255,.15);color:#fff;border-radius:20px;padding:5px 12px;font-size:.75rem;font-weight:700;text-decoration:none;">📞 01025895746</a>
-      </div>
-      <div style="margin-top:10px;">
-        <div style="font-size:.72rem;opacity:.6;margin-bottom:5px;">대표 통화 상태</div>
-        <div style="display:flex;gap:8px;">
-          <button data-cs="available" onclick="setCallStatus(this)" style="flex:1;padding:7px 4px;border:none;border-radius:20px;font-size:.73rem;font-weight:700;cursor:pointer;background:rgba(39,174,96,.3);color:#7fffb0;" id="cs-available">📞 통화가능</button>
-          <button data-cs="busy" onclick="setCallStatus(this)" style="flex:1;padding:7px 4px;border:none;border-radius:20px;font-size:.73rem;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);" id="cs-busy">🔕 통화불가</button>
-        </div>
-        <div id="master-call-status-label" style="font-size:.72rem;opacity:.7;margin-top:6px;">오전 10시 ~ 오후 10시 통화 가능</div>
-      </div>
-      <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;">
-        <div style="font-size:.72rem;opacity:.6;margin-bottom:6px;">📢 공지사항 관리</div>
-        <!-- ★ IME 픽스: 공지사항 textarea -->
-        <textarea id="notice-input" rows="3"
-          style="width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:10px;font-size:.8rem;resize:none;outline:none;"
-          placeholder="공지사항 내용 입력..."
-          inputmode="text"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"></textarea>
-        <div style="display:flex;gap:8px;margin-top:6px;">
-          <button onclick="saveNotice()" style="flex:1;padding:8px;border:none;border-radius:10px;background:#27ae60;color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;">💾 저장 (표시)</button>
-          <button onclick="disableNotice()" style="flex:1;padding:8px;border:none;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;">🚫 공지 끄기</button>
-        </div>
-      </div>
-    </div>
-    <div style="padding:10px 14px 4px;font-size:.78rem;color:#999;font-weight:700;">
-      🚨 접수 대기 중인 콜 <span id="pend-cnt" style="color:#e74c3c;"></span>
-    </div>
-    <div id="call-list" style="padding:0 14px 12px;"></div>
-    <div style="padding:4px 14px 4px;border-top:1px solid #eee;font-size:.78rem;color:#999;font-weight:700;">
-      📋 내가 수락한 콜 <span id="my-cnt" style="color:#27ae60;"></span>
-    </div>
-    <div id="my-call-list" style="padding:0 14px 20px;"></div>
-    <div id="area-setting-wrap" style="padding:0 14px;display:none;">
-      <div style="border:1px solid #eee;border-radius:14px;overflow:hidden;margin-bottom:12px;">
-        <div onclick="toggleEl('area-selector-inner')" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#f8f9fa;cursor:pointer;">
-          <div style="font-size:.85rem;font-weight:700;">📍 담당 지역 설정</div>
-          <span style="font-size:.78rem;color:#aaa;" id="area-sel-arrow">펼치기 ▼</span>
-        </div>
-        <div id="area-selector-inner" style="display:none;padding:12px;">
-          <div id="area-selector" style="max-height:250px;overflow-y:auto;"></div>
-          <button onclick="saveAreaSetting()" style="margin-top:10px;width:100%;padding:10px;border:none;border-radius:10px;background:#27ae60;color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;">✅ 저장</button>
-        </div>
-      </div>
-    </div>
-    <div style="padding:0 14px 80px;">
-      <hr style="margin:0 0 14px;">
-      <div style="background:#f8f9fa;border:1px solid #eee;border-radius:14px;padding:12px 14px;margin-bottom:12px;">
-        <div style="font-size:.8rem;font-weight:700;color:#555;margin-bottom:8px;">🔑 내 비밀번호 변경</div>
-        <input type="password" id="pw-cur" class="form-control form-control-sm mb-2" placeholder="현재 비밀번호" autocomplete="current-password">
-        <input type="password" id="pw-new" class="form-control form-control-sm mb-2" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password">
-        <button onclick="changeMyPassword()" style="width:100%;padding:10px;border:none;border-radius:10px;background:#495057;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;">비밀번호 변경</button>
-        <div style="font-size:.7rem;color:#999;margin-top:6px;line-height:1.5;">아이디가 이메일이 아니라서 재설정 메일은 받을 수 없습니다. 잊어버리면 다시 가입해야 합니다.</div>
-      </div>
-      <button class="btn btn-outline-danger w-100" style="border-radius:12px;padding:14px;font-weight:700;" onclick="doLogout()">로그아웃</button>
-    </div>
-  </div>
+// ── 지역 목록(기존 앱과 동일)
+var REGIONS = {
+  '서울': ['강남구','강동구','강북구','강서구','관악구','광진구','구로구','금천구','노원구','도봉구','동대문구','동작구','마포구','서대문구','서초구','성동구','성북구','송파구','양천구','영등포구','용산구','은평구','종로구','중구','중랑구'],
+  '경기북부': ['의정부시','양주시','동두천시','포천시','연천군','가평군','남양주시','구리시'],
+  '경기남부': ['수원시','성남시','용인시','안양시','안산시','화성시','평택시','시흥시','군포시','의왕시','하남시','오산시','이천시','안성시','여주시','과천시','광주시'],
+  '경기서부': ['부천시','광명시','김포시','파주시','고양시'],
+  '인천': ['인천중구','인천동구','미추홀구','연수구','남동구','부평구','계양구','인천서구','강화군','옹진군'],
+  '강원': ['춘천시','원주시','강릉시','동해시','태백시','속초시','삼척시'],
+  '충북': ['청주시','충주시','제천시','보은군','옥천군','영동군','증평군','진천군','괴산군','음성군','단양군'],
+  '충남': ['천안시','공주시','보령시','아산시','서산시','논산시','계룡시','당진시'],
+  '대전': ['대전동구','대전중구','대전서구','유성구','대덕구'],
+  '세종': ['세종시'],
+  '전북': ['전주시','군산시','익산시','정읍시','남원시','김제시'],
+  '전남': ['목포시','여수시','순천시','나주시','광양시'],
+  '광주': ['광주동구','광주서구','광주남구','광주북구','광산구'],
+  '경북': ['포항시','경주시','김천시','안동시','구미시','영주시','영천시','상주시','문경시','경산시'],
+  '경남': ['창원시','진주시','통영시','사천시','김해시','밀양시','거제시','양산시'],
+  '부산': ['부산중구','부산서구','부산동구','영도구','부산진구','동래구','부산남구','부산북구','해운대구','사하구','금정구','부산강서구','연제구','수영구','사상구','기장군'],
+  '대구': ['대구중구','대구동구','대구서구','대구남구','대구북구','수성구','달서구','달성군'],
+  '울산': ['울산중구','울산남구','울산동구','울산북구','울주군'],
+  '제주': ['제주시','서귀포시']
+};
+var GROUP_ORDER = ['서울','경기북부','경기남부','경기서부','인천','강원','충북','충남','대전','세종','전북','전남','광주','경북','경남','부산','대구','울산','제주'];
 
-  <!-- 예약관리 -->
-  <div id="t-bk" class="apg">
-    <div class="d-flex gap-2 mb-3 overflow-auto pb-1">
-      <button class="btn btn-sm btn-dark" style="border-radius:20px;white-space:nowrap;" onclick="filterBk('')">전체</button>
-      <button class="btn btn-sm btn-outline-warning" style="border-radius:20px;white-space:nowrap;" onclick="filterBk('접수중')">접수중</button>
-      <button class="btn btn-sm btn-outline-info" style="border-radius:20px;white-space:nowrap;" onclick="filterBk('배정완료')">배정완료</button>
-      <button class="btn btn-sm btn-outline-secondary" style="border-radius:20px;white-space:nowrap;" onclick="filterBk('출동중')">출동중</button>
-      <button class="btn btn-sm btn-outline-success" style="border-radius:20px;white-space:nowrap;" onclick="filterBk('완료')">완료</button>
-    </div>
-    <div id="bk-list"><div class="empty"><div class="ei">📭</div><p>예약이 없습니다</p></div></div>
-    <div id="bk-paging" style="display:flex;justify-content:center;gap:8px;margin-top:12px;padding-bottom:20px;"></div>
-  </div>
+var STEPS = ['접수','업체배정','연락·상담','방문작업','완료'];
+var STATUS_DESC = {
+  '접수중': '접수 완료 · 본사에서 확인하고 상담 전화를 드릴 예정이에요.',
+  '배정완료': '검증 업체에 배정되었어요. 업체에서 곧 연락드립니다.',
+  '수락됨': '담당 업체가 배정을 확인했어요. 곧 연락드립니다.',
+  '연락중': '담당 업체가 연락·상담 중이에요.',
+  '이동중': '담당 기사님이 이동 중이에요.',
+  '작업중': '방역 작업을 진행하고 있어요.',
+  '완료': '방역 작업이 완료되었어요.',
+  '취소': '이 신청은 취소되었습니다.'
+};
+var NEXT_LABEL = {'수락됨':'📞 연락 시작','연락중':'🚗 이동 시작','이동중':'🧰 작업 시작','작업중':'✅ 작업 완료'};
 
-  <!-- 작업자 -->
-  <div id="t-wk" class="apg">
-    <div id="wk-list"><div class="load">⏳ 불러오는 중...</div></div>
-  </div>
+var NAV = [];
+var ST = {
+  screen:'home', pub:null, token:'', me:null, role:null, state:null, stateJson:'',
+  adminTab:'dash', adminFilter:'all', adminQuery:'', adminLimit:20,
+  book:null, regionMode:null, regionGroup:'서울', companyDraft:null,
+  lookupPhone:'', lookupCode:'', lookupList:null, lookupDone:false, lookupTried:false,
+  lastBooking:null, setupToken:'', setupName:'', sending:false, poll:null,
+  noticeShown:false, confirmCb:null
+};
 
-  <!-- 회원관리 -->
-  <div id="t-mem" class="apg">
-    <div style="font-weight:700;font-size:.9rem;margin-bottom:10px;">⏳ 승인 대기</div>
-    <div id="mem-pend"></div>
-    <hr style="margin:16px 0;">
-    <div style="font-weight:700;font-size:.9rem;margin-bottom:10px;">✅ 승인된 회원</div>
-    <div id="mem-appr"></div>
-  </div>
-</div>
+try {
+  var lk = JSON.parse(sessionStorage.getItem('eseo_lookup') || 'null');
+  if (lk && lk.phone) { ST.lookupPhone = lk.phone; ST.lookupCode = lk.code || ''; }
+} catch(e) {}
 
-<!-- 작업자 상세 모달 -->
-<div id="wk-modal" class="modal-wrap">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <div style="font-weight:900;font-size:1rem;" id="wk-modal-name">작업자 정보</div>
-      <button onclick="closeWkModal()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:#999;">✕</button>
-    </div>
-    <div id="wk-modal-body"></div>
-  </div>
-</div>
+// ── 도우미
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function won(n){ return (n == null) ? '별도 문의' : Number(n).toLocaleString('ko-KR') + '원'; }
+function telNum(p){ return String(p || '').replace(/[^\d+]/g, ''); }
+function digits(s){ return String(s || '').replace(/\D/g, ''); }
 
-<script src="app.js"></script>
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+function errToast(e){ toast((e && e.message) || '요청에 실패했습니다.'); }
+
+// 데이터 요청은 모두 Firebase 데이터 계층(FBAPI)으로 보낸다. 화면 코드는 예전 api(path, opt) 모양 그대로 쓴다.
+function api(path, opt){
+  opt = opt || {};
+  if (opt.body !== undefined) return FBAPI(path, opt.body);
+  return FBAPI(path, (opt.method === 'POST') ? {} : undefined);
+}
+
+function isNightNow(){ var h = new Date().getHours(); return h >= 22 || h < 10; }
+function pubNight(){ return (ST.pub && ST.pub.nightNow !== undefined) ? !!ST.pub.nightNow : isNightNow(); }
+
+function quoteOf(key){
+  var sizes = (ST.pub && ST.pub.sizes) || [];
+  var s = null;
+  for (var i = 0; i < sizes.length; i++) if (sizes[i].key === key) { s = sizes[i]; break; }
+  if (!s) return null;
+  var night = pubNight();
+  var amount = night ? s.night : s.day;
+  var dep = (ST.pub && ST.pub.deposit) ? (night ? ST.pub.deposit.night : ST.pub.deposit.day) : (night ? 30000 : 20000);
+  return {sizeKey:s.key, short:s.short, label:s.label, night:night, amount:amount, deposit:(amount == null ? null : dep)};
+}
+
+function statusBadge(st){
+  var cls = {'접수중':'b-wait','배정완료':'b-assigned','수락됨':'b-accepted','연락중':'b-contact','이동중':'b-moving','작업중':'b-working','완료':'b-done','취소':'b-cancel'}[st] || 'b-cancel';
+  return '<span class="badge ' + cls + '">' + esc(st || '') + '</span>';
+}
+function statusStep(st){
+  if (st === '접수중') return 0;
+  if (st === '배정완료') return 1;
+  if (st === '수락됨' || st === '연락중') return 2;
+  if (st === '이동중' || st === '작업중') return 3;
+  if (st === '완료') return 4;
+  return -1;
+}
+function regionGroupOf(region){
+  for (var g in REGIONS) if (REGIONS[g].indexOf(region) >= 0) return g;
+  return null;
+}
+function areaMatches(areas, region){
+  if (!region || !areas) return false;
+  if (areas.indexOf('전지역') >= 0) return true;
+  if (areas.indexOf(region) >= 0) return true;
+  var g = regionGroupOf(region);
+  return !!(g && areas.indexOf(g) >= 0);
+}
+function bookingsArray(list){
+  var arr = list ? Object.keys(list).map(function(k){ var o = {}; for (var f in list[k]) o[f] = list[k][f]; o._k = k; return o; }) : [];
+  arr.sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+  return arr;
+}
+function topbar(title, right){
+  return '<div class="topbar"><button class="iconbtn" onclick="back()" aria-label="뒤로">↩</button><h2>' + title + '</h2>' + (right || '') + '</div>';
+}
+
+// ── 화면 전환
+function show(name){
+  ST.screen = name;
+  var list = document.querySelectorAll('.screen');
+  for (var i = 0; i < list.length; i++) list[i].classList.toggle('on', list[i].id === 'sc-' + name);
+  window.scrollTo(0, 0);
+  if (!ST.pub && (name === 'book' || name === 'about' || name === 'login')) {
+    loadPublic().then(function(){ if (ST.screen === name) show(name); });
+  }
+  if (name === 'home') renderHome();
+  else if (name === 'book') renderBook();
+  else if (name === 'done') renderDone();
+  else if (name === 'lookup') renderLookup();
+  else if (name === 'price') renderPrice();
+  else if (name === 'about') renderAbout();
+  else if (name === 'login') renderLogin();
+  else if (name === 'pwsetup') renderPwSetup();
+  else if (name === 'admin') renderAdmin();
+  else if (name === 'company') renderCompany();
+  syncPoll();
+}
+function go(name){ if (ST.screen !== name) NAV.push(ST.screen); show(name); }
+function back(){ var p = NAV.pop(); show(p || 'home'); }
+function goHome(){ NAV = []; show('home'); }
+
+// ── 시트·대화상자
+function openOverlay(html, dialog){
+  var ov = $('overlay');
+  ov.innerHTML = html;
+  ov.style.alignItems = dialog ? 'center' : 'flex-end';
+  ov.classList.add('on');
+}
+function setSheet(html){ openOverlay('<div class="sheet">' + html + '</div>', false); }
+function openDialog(html){ openOverlay(html, true); }
+function closeSheet(){ var ov = $('overlay'); ov.classList.remove('on'); ov.innerHTML = ''; ST.confirmCb = null; }
+function isSheetOpen(){ return $('overlay').classList.contains('on'); }
+function confirmBox(title, msg, okLabel, onOk, danger){
+  ST.confirmCb = onOk;
+  openDialog('<div class="dlg"><h3>' + esc(title) + '</h3><p>' + msg + '</p><div class="dlg-btns">'
+    + '<button class="btn btn-ghost" onclick="closeSheet()">취소</button>'
+    + '<button class="btn ' + (danger ? 'btn-primary' : 'btn-dark') + '" onclick="runConfirm()">' + esc(okLabel || '확인') + '</button></div></div>');
+}
+function runConfirm(){ var cb = ST.confirmCb; var ov = $('overlay'); ov.classList.remove('on'); ov.innerHTML = ''; ST.confirmCb = null; if (cb) cb(); }
+
+// ── 공지
+function openNotice(){
+  var n = (ST.pub && ST.pub.notice) || {};
+  openDialog('<div class="dlg"><h3>📢 공지사항</h3><div class="dlg-text">' + esc(n.text || '') + '</div>'
+    + '<button class="btn btn-primary btn-block" onclick="closeNotice()">확인</button></div>');
+}
+function closeNotice(){
+  try { sessionStorage.setItem('eseo_notice_at', String((ST.pub && ST.pub.notice && ST.pub.notice.updatedAt) || 0)); } catch(e) {}
+  closeSheet();
+}
+
+// ── 공개 정보 불러오기
+function loadPublic(){
+  return api('public').then(function(d){ ST.pub = d; return d; }).catch(function(){ return null; });
+}
+
+// ── 홈
+function homeHtml(){
+  var p = ST.pub || {};
+  var notice = p.notice;
+  var comps = p.companies || [];
+  var sizes = p.sizes || [];
+  var night = pubNight();
+  var h = '';
+  h += '<div class="hero">'
+    + '<div class="hero-top">'
+    +   '<div class="brand"><img src="emblem.jpg" alt="" class="brand-img"><span>24시 바퀴벌레 긴급출동</span></div>'
+    +   '<button class="hero-login" onclick="go(\'login\')">🔐 로그인</button>'
+    + '</div>'
+    + '<img class="hero-emblem" src="emblem.jpg" alt="">'
+    + '<div class="hero-body">'
+    +   '<span class="hero-kicker">검증 업체만 · 본사가 직접 배정</span>'
+    +   '<h1>바퀴벌레 고민,<br>상담 후 확실하게</h1>'
+    +   '<p>24시간 접수 · 대표가 직접 상담하고<br>검증된 업체만 방문합니다</p>'
+    +   '<button class="btn btn-primary hero-cta" onclick="go(\'book\')">방역 신청하기 <small>10초면 끝 →</small></button>'
+    + '</div>'
+    + '</div>';
+  h += '<div class="trust"><span><i>✅</i> 검증 업체만 배정</span><span><i>🛡️</i> 본사 보장제</span><span><i>📞</i> 상담 후 방문</span></div>';
+  if (notice && notice.enabled && notice.text) {
+    h += '<button class="notice-bar" onclick="openNotice()"><span class="nb-tag">공지</span><span class="nb-text">' + esc(String(notice.text).replace(/\s+/g, ' ').slice(0, 90)) + '</span><span class="nb-arrow">›</span></button>';
+  }
+  h += '<div class="wrap-pad">';
+  h += '<div class="quick">'
+    + '<button onclick="go(\'price\')"><span class="qi">💰</span><span>가격표</span></button>'
+    + '<button onclick="go(\'lookup\')"><span class="qi">📋</span><span>내 신청 현황</span></button>'
+    + '<button onclick="go(\'about\')"><span class="qi">📢</span><span>서비스 안내</span></button>'
+    + '</div>';
+  if (sizes.length) {
+    h += '<section class="card"><div class="sec-head"><h3>가격표</h3><button class="link" onclick="go(\'price\')">전체 보기 ›</button></div><div class="price-mini">';
+    sizes.forEach(function(s){
+      var amt = night ? s.night : s.day;
+      h += '<div class="pm-row"><span class="pm-size">' + esc(s.short) + '</span><span class="pm-amt' + (amt == null ? ' muted' : '') + '">' + won(amt) + '</span></div>';
+    });
+    h += '</div><p class="fine">' + (night ? '🌙 지금은 야간 시간대(오후 10시~오전 10시) 기준 금액입니다.' : '☀️ 지금은 주간 기준 금액입니다. (오후 10시 이후 야간 요금)') + ' · 노쇼방지 선납금 별도</p></section>';
+  }
+  h += '<section class="card"><div class="sec-head"><h3>이렇게 진행돼요</h3></div><ol class="flow">'
+    + '<li><div><b>신청</b><span>평수·지역·연락처만 입력하면 끝</span></div></li>'
+    + '<li><div><b>본사 상담</b><span>대표가 직접 전화드려 일정과 금액을 안내</span></div></li>'
+    + '<li><div><b>검증 업체 배정</b><span>본사가 심사해 등록한 업체만 배정하고 연락드립니다</span></div></li>'
+    + '<li><div><b>방문 작업</b><span>약속한 시간에 방문해 방역을 진행합니다</span></div></li>'
+    + '</ol></section>';
+  if (comps.length) {
+    h += '<section class="card"><div class="sec-head"><h3>검증 업체 ' + comps.length + '곳</h3></div><div class="comp-chips">';
+    comps.forEach(function(c){ h += '<span class="comp-chip">✓ ' + esc(c.name) + '</span>'; });
+    h += '</div></section>';
+  }
+  h += '<footer class="foot"><div>이서아빠해충방역</div>'
+    + '<div class="foot-call">' + (p.callStatus === 'available' ? '🟢 지금 전화 상담 가능' : '⚪ 통화 가능 시간: 오전 10시 ~ 오후 10시') + '</div>'
+    + '<a class="foot-tel" href="tel:01025895746">📞 010-2589-5746 전화하기</a></footer>';
+  h += '</div>';
+  return h;
+}
+function renderHome(){
+  $('sc-home').innerHTML = homeHtml();
+  var n = ST.pub && ST.pub.notice;
+  if (n && n.enabled && n.text && !ST.noticeShown) {
+    var seen = '';
+    try { seen = sessionStorage.getItem('eseo_notice_at') || ''; } catch(e) {}
+    if (seen !== String(n.updatedAt || 0)) { ST.noticeShown = true; openNotice(); }
+  }
+}
+
+// ── 신청 화면
+function defaultBook(){
+  var cust = {};
+  try { cust = JSON.parse(localStorage.getItem('eseo_cust') || '{}'); } catch(e) {}
+  return {sizeKey:'', region:'', detail:'', name:cust.name || '', phone:cust.phone || '', facility:false, memo:''};
+}
+function renderBook(){
+  if (!ST.book) ST.book = defaultBook();
+  var p = ST.pub || {};
+  var sizes = p.sizes || [];
+  var night = pubNight();
+  var b = ST.book;
+  var h = topbar('방역 신청');
+  h += '<div class="wrap-pad">';
+  h += '<p class="lead">아래만 알려주시면 본사에서 바로 전화드립니다.<br><b>상담 후 검증된 업체만</b> 배정합니다.</p>';
+  if (night) h += '<div class="banner night">🌙 지금은 야간 시간대(오후 10시~오전 10시)예요. 야간 요금이 적용됩니다.</div>';
+  h += '<section class="card bcard"><div class="bh"><span class="bnum">1</span><h3>평수 선택</h3>' + (b.sizeKey ? '<span class="ok-tag">선택됨</span>' : '') + '</div><div class="size-grid">';
+  sizes.forEach(function(s){
+    var amt = night ? s.night : s.day;
+    var sel = b.sizeKey === s.key;
+    var sub = s.label.replace(s.short, '').replace(/[()]/g, '').trim();
+    if (s.key === '50+') sub = '현장 확인 후 안내';
+    if (s.key === '10') sub = '원룸';
+    h += '<button class="size-opt' + (sel ? ' sel' : '') + (s.key === '50+' ? ' full' : '') + '" onclick="pickSize(\'' + s.key + '\')">'
+      + '<div class="so-label">' + esc(s.short) + '</div>'
+      + '<div class="so-sub">' + esc(sub) + '</div>'
+      + '<div class="so-price' + (amt == null ? ' muted' : '') + '">' + won(amt) + '</div>'
+      + (sel ? '<span class="so-check">✓</span>' : '')
+      + '</button>';
+  });
+  h += '</div></section>';
+  h += '<section class="card bcard"><div class="bh"><span class="bnum">2</span><h3>지역 선택</h3>' + (b.region ? '<span class="ok-tag">선택됨</span>' : '') + '</div>'
+    + '<button class="select-btn' + (b.region ? ' has' : '') + '" onclick="openRegionPicker(\'book\')">' + (b.region ? '📍 ' + esc(b.region) : '지역을 선택하세요') + '<span>▾</span></button></section>';
+  h += '<section class="card bcard"><div class="bh"><span class="bnum">3</span><h3>세부 주소</h3></div>'
+    + '<input class="fld" id="bk-detail" value="' + esc(b.detail) + '" placeholder="예) OO아파트 101동 502호" autocomplete="off" inputmode="text" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="ST.book.detail=this.value"></section>';
+  h += '<section class="card bcard"><div class="bh"><span class="bnum">4</span><h3>연락처</h3></div>'
+    + '<div class="fld-row">'
+    + '<input class="fld" id="bk-name" value="' + esc(b.name) + '" placeholder="이름" inputmode="text" autocomplete="name" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="ST.book.name=this.value">'
+    + '<input class="fld" id="bk-phone" type="tel" value="' + esc(b.phone) + '" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" oninput="ST.book.phone=this.value">'
+    + '</div></section>';
+  h += '<section class="card bcard"><div class="bh"><span class="bnum opt">＋</span><h3>시설보완 <small>선택</small></h3></div>'
+    + '<label class="chk"><input type="checkbox" ' + (b.facility ? 'checked' : '') + ' onchange="ST.book.facility=this.checked;renderQuoteBar()">'
+    + '<span><b>시설보완 서비스 신청</b><small>유입 경로 진단 후 구멍막음·테이핑 등 · 현장 상황에 따라 1~3만원 예상</small></span></label>'
+    + '<textarea class="fld" id="bk-memo" rows="2" placeholder="요청사항 (선택)" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="ST.book.memo=this.value">' + esc(b.memo) + '</textarea></section>';
+  h += '</div>';
+  h += '<div class="sticky-bar"><div class="qb-inner" id="quote-bar"></div></div>';
+  $('sc-book').innerHTML = h;
+  renderQuoteBar();
+}
+function renderQuoteBar(){
+  var el = $('quote-bar'); if (!el) return;
+  var b = ST.book || {};
+  var q = quoteOf(b.sizeKey);
+  el.innerHTML = '<div class="qb-info"><small>예상 금액</small>'
+    + '<b>' + (q ? won(q.amount) : '평수를 선택하세요') + '</b>'
+    + (q && q.amount != null ? '<span>노쇼방지 선납금 ' + won(q.deposit) + '</span>' : '')
+    + '</div>'
+    + '<button class="btn btn-primary qb-btn" onclick="submitBooking()">신청하기</button>';
+}
+function pickSize(key){ ST.book.sizeKey = key; renderBook(); }
+function pickBookRegion(d){
+  ST.book.region = d;
+  closeSheet();
+  var el = $('sc-book');
+  renderBook();
+}
+function submitBooking(){
+  var b = ST.book;
+  if (!b.sizeKey) return toast('평수를 선택하세요.');
+  if (!b.region) return toast('지역을 선택하세요.');
+  if (!b.detail.trim()) { var e1 = $('bk-detail'); if (e1) e1.focus(); return toast('세부 주소를 입력하세요.'); }
+  if (!b.name.trim()) { var e2 = $('bk-name'); if (e2) e2.focus(); return toast('이름을 입력하세요.'); }
+  if (digits(b.phone).length < 9) { var e3 = $('bk-phone'); if (e3) e3.focus(); return toast('연락처를 정확히 입력하세요.'); }
+  if (ST.sending) return;
+  ST.sending = true;
+  api('book', {body:{name:b.name.trim(), phone:b.phone.trim(), region:b.region, detail:b.detail.trim(),
+      sizeKey:b.sizeKey, facilityRequest:!!b.facility, memo:(b.memo || '').trim()}})
+    .then(function(res){
+      ST.sending = false;
+      try { localStorage.setItem('eseo_cust', JSON.stringify({name:b.name.trim(), phone:b.phone.trim()})); } catch(e) {}
+      ST.lastBooking = {code:res.code, quote:res.quote, sizeKey:b.sizeKey, short:(res.quote && res.quote.short) || '', region:b.region};
+      ST.book = defaultBook();
+      try { sessionStorage.setItem('eseo_lookup', JSON.stringify({phone:b.phone.trim(), code:res.code})); } catch(e) {}
+      ST.lookupPhone = b.phone.trim(); ST.lookupCode = res.code; ST.lookupList = null; ST.lookupDone = false; ST.lookupTried = false;
+      NAV = ['home'];
+      show('done');
+    }).catch(function(e){ ST.sending = false; toast(e.message || '신청에 실패했습니다.'); });
+}
+
+// ── 신청 완료
+function renderDone(){
+  var d = ST.lastBooking || {};
+  var q = d.quote || {};
+  var h = '<div class="done-wrap">'
+    + '<div class="done-mark">✓</div>'
+    + '<h1>신청이 접수되었습니다</h1>'
+    + '<p>본사에서 곧 전화드립니다.<br>상담 후 <b>검증된 업체</b>를 배정해 드립니다.</p>'
+    + '<div class="code-box"><small>예약번호</small><div class="code">' + esc(d.code || '') + '</div><div class="code-sub">조회할 때 연락처와 함께 필요해요</div></div>'
+    + '<div class="sum-card">'
+    +   '<div class="sum-row"><span>평수</span><b>' + esc(q.short || d.short || '') + '</b></div>'
+    +   '<div class="sum-row"><span>지역</span><b>' + esc(d.region || '') + '</b></div>'
+    +   '<div class="sum-row"><span>예상 금액' + (q.night ? ' (야간)' : '') + '</span><b>' + won(q.amount) + '</b></div>'
+    +   (q.deposit != null ? '<div class="sum-row"><span>노쇼방지 선납금</span><b>' + won(q.deposit) + '</b></div>' : '')
+    + '</div>'
+    + '<div class="info-box"><b>진행 순서</b><br>① 본사 상담 전화 → ② 검증 업체 배정 → ③ 업체 연락 후 방문<br><br>예약번호를 메모해 두시면 <b>내 신청 현황</b>에서 진행 상태를 확인하실 수 있어요.</div>'
+    + '<button class="btn btn-dark btn-block" onclick="go(\'lookup\')">내 신청 현황 보기</button>'
+    + '<button class="btn btn-ghost btn-block" style="margin-top:8px" onclick="goHome()">홈으로</button>'
+    + '</div>';
+  $('sc-done').innerHTML = h;
+}
+
+// ── 내 신청 현황
+function renderLookup(){
+  var h = topbar('내 신청 현황');
+  h += '<div class="wrap-pad"><div class="lookup-form">'
+    + '<div class="lk-row">'
+    + '<input class="fld" id="lk-phone" type="tel" value="' + esc(ST.lookupPhone) + '" placeholder="예약 시 연락처" inputmode="tel" autocomplete="off" oninput="ST.lookupPhone=this.value">'
+    + '<input class="fld lk-code" id="lk-code" type="tel" value="' + esc(ST.lookupCode) + '" placeholder="예약번호 4자리" inputmode="numeric" maxlength="4" autocomplete="off" oninput="ST.lookupCode=this.value;if(this.value.length===4){var p=document.getElementById(\'lk-phone\');if(p&&p.value.trim())doLookup();}">'
+    + '</div>'
+    + '<button class="btn btn-dark btn-block" style="margin-top:8px" onclick="doLookup()">조회하기</button>'
+    + '<p class="lk-exp">🔖 신청할 때 받은 <b>예약번호 4자리</b>와 연락처를 입력하세요.<br>30초마다 자동으로 최신 상태를 확인합니다.</p>'
+    + '</div><div id="lookup-result"></div></div>';
+  $('sc-lookup').innerHTML = h;
+  if (ST.lookupDone) renderLookupResult();
+  else $('lookup-result').innerHTML = '<div class="empty">연락처와 예약번호를 입력하면 진행 상태를 보여드려요.</div>';
+  // 화면을 열 때마다 최신 상태를 다시 읽는다(전에 본 결과는 그려 두고 갱신).
+  if (ST.lookupPhone && ST.lookupCode && String(ST.lookupCode).length === 4) doLookup(true);
+}
+function doLookup(silent){
+  var phone = (ST.lookupPhone || '').trim();
+  var code = (ST.lookupCode || '').trim();
+  if (!silent) {
+    if (!phone) return toast('연락처를 입력하세요.');
+    if (code.length !== 4) return toast('예약번호 4자리를 입력하세요.');
+  }
+  if (!phone || code.length !== 4) return;
+  ST.lookupTried = true;
+  api('lookup', {body:{phone:phone, code:code}}).then(function(res){
+    ST.lookupList = res.bookings || [];
+    ST.lookupDone = true;
+    if (ST.screen === 'lookup') renderLookupResult();
+    syncPoll();
+  }).catch(function(e){ if (!silent) toast(e.message || '조회에 실패했습니다.'); });
+}
+function stepperHtml(st){
+  if (st === '취소') return '<div class="lk-cancel">이 신청은 취소되었습니다.</div>';
+  var idx = statusStep(st);
+  var h = '<div class="steps">';
+  for (var i = 0; i < STEPS.length; i++) {
+    var cls = i < idx ? 'done' : (i === idx ? 'now' : '');
+    h += '<div class="step ' + cls + '"><i></i><span>' + STEPS[i] + '</span></div>';
+  }
+  return h + '</div>';
+}
+function renderLookupResult(){
+  var el = $('lookup-result'); if (!el) return;
+  var list = ST.lookupList || [];
+  if (!ST.lookupDone) { el.innerHTML = '<div class="empty">연락처와 예약번호를 입력하면 진행 상태를 보여드려요.</div>'; return; }
+  if (!list.length) { el.innerHTML = '<div class="empty">🔍 연락처와 예약번호에 맞는 신청이 없습니다.<br>번호를 다시 확인해 주세요.</div>'; return; }
+  var h = '<div style="margin:0 16px 10px;font-size:12.5px;color:#667085">📋 총 <b>' + list.length + '</b>건 · 예약번호 <b>' + esc(ST.lookupCode) + '</b>로 조회했어요</div>';
+  list.forEach(function(b){
+    var q = b.quote || null;
+    h += '<div class="lk-card">';
+    h += '<div class="lk-top"><span class="lk-name">' + esc(b.name || '') + '</span>' + statusBadge(b.status) + '</div>';
+    h += '<p class="lk-sub">' + esc(b.size || '') + ' · ' + esc(b.region || '') + ' · 예약번호 <b>#' + esc(b.code || '') + '</b></p>';
+    h += stepperHtml(b.status);
+    h += '<div class="lk-status-line">' + esc(STATUS_DESC[b.status] || '') + '</div>';
+    h += '<div class="lk-detail">';
+    h += '<div><i>📅</i><span>' + esc(b.dateStr || '') + '</span></div>';
+    if (q && q.amount != null) h += '<div><i>💰</i><span>예상 금액 <b>' + won(q.amount) + '</b>' + (q.night ? ' (야간)' : '') + (q.deposit != null ? ' · 선납금 ' + won(q.deposit) : '') + '</span></div>';
+    if (b.facilityRequest) h += '<div><i>🔧</i><span>시설보완 요청 (현장 진단 후 1~3만원 예상)</span></div>';
+    if (b.memo) h += '<div><i>📝</i><span>' + esc(b.memo) + '</span></div>';
+    h += '</div>';
+    if (b.companyName && b.status !== '취소') {
+      h += '<div class="lk-company"><div class="lc-t">담당 업체</div><div class="lc-n">' + esc(b.companyName) + '</div>'
+        + (b.companyPhone ? '<a href="tel:' + telNum(b.companyPhone) + '">📞 ' + esc(b.companyPhone) + ' 전화하기</a>' : '')
+        + '</div>';
+    }
+    h += '</div>';
+  });
+  el.innerHTML = h;
+}
+
+// ── 가격표
+function renderPrice(){
+  var h = topbar('서비스 가격표');
+  h += '<div class="wrap-pad" style="padding:14px 14px 30px">';
+  h += '<div class="ybox" style="text-align:center">⚠️ <b>노쇼방지 선납금</b> · 오후 10시 이전: 2만원 / 오후 10시 이후: 3만원</div>';
+  h += '<table class="ptbl"><thead><tr><th>구분</th><th>오후 10시 이전</th><th>오후 10시 이후</th></tr></thead><tbody>'
+    + '<tr><td>10평 이하</td><td class="pb">80,000원</td><td class="pr">120,000원</td></tr>'
+    + '<tr><td>20평 이하</td><td class="pb">90,000원</td><td class="pr">140,000원</td></tr>'
+    + '<tr><td>30평 이하</td><td class="pb">110,000원</td><td class="pr">160,000원</td></tr>'
+    + '<tr><td>40평 이하</td><td class="pb">130,000원</td><td class="pr">180,000원</td></tr>'
+    + '<tr><td>50평 이하</td><td class="pb">150,000원</td><td class="pr">200,000원</td></tr>'
+    + '<tr style="background:#fef2f2"><td>🪳 독일바퀴</td><td colspan="2" style="color:#b91c1c;font-weight:800">별도 문의</td></tr>'
+    + '</tbody></table>';
+  h += '<p class="fine" style="margin:-4px 2px 14px">※ 오후 10시 ~ 오전 10시 작업은 야간 요금이 적용됩니다. 정확한 금액은 상담 후 안내드립니다.</p>';
+  h += '<div class="ybox"><b>🔧 시설보완 서비스 (선택사항)</b><br>'
+    + '① 유입 경로 시설 진단<br>② 시설 문제 발견 시 고객에게 해결 방안 제시<br>③ 구멍막음·테이핑·실리콘·문풍지·배수구 트랩 교체 등 유입 경로 차단<br><br>'
+    + '💰 상황에 따라 추가 비용 발생 (1~3만원 예상)<br><span style="color:#a16207">간단한 테이핑 등 소규모 작업은 무료로 진행될 수 있습니다</span></div>';
+  h += '<div class="rbox"><b>⚠️ 꼭 확인해 주세요</b><br>• 시설보완은 고객님이 원하시는 시공이 아니라, 현장 진단 후 <b>업체가 필요하다고 판단될 때</b> 안내드립니다. 개별 요청 사항은 진행이 어려울 수 있습니다.<br>• 상황에 따라 이동 시간 포함 1시간 이상 소요될 수 있습니다.<br>• 상담 후 일정과 금액을 확정합니다.</div>';
+  h += '<button class="btn btn-primary btn-block" onclick="go(\'book\')">방역 신청하기</button>';
+  h += '</div>';
+  $('sc-price').innerHTML = h;
+}
+
+// ── 서비스 안내
+function renderAbout(){
+  var p = ST.pub || {};
+  var comps = p.companies || [];
+  var h = topbar('서비스 안내');
+  h += '<div class="wrap-pad" style="padding:14px 14px 30px">';
+  h += '<div class="card" style="margin:0 0 12px;background:#0f172a;color:#fff;border-color:#0f172a">'
+    + '<h6 style="margin:0 0 6px;font-size:15px;font-weight:800">🏢 검증된 전문 업체만 엄선합니다</h6>'
+    + '<p style="margin:0;font-size:13px;line-height:1.65;color:#cbd5e1">저희 플랫폼의 대표는 방역 업계에서 오랜 현장 경력을 보유한 전문가입니다. 본사가 직접 심사해 등록한 검증된 업체에만 일을 배정하며, 모든 신청은 본사가 직접 상담합니다.</p></div>';
+  h += '<div class="card" style="margin:0 0 12px"><div class="about-h">🪳 기본 서비스 진행</div><div class="tiles">'
+    + '<div class="tile"><span class="tn">1</span><div><b>살충제 작업</b><span>배수구·싱크대·출입문 등 실내 주요 유입 경로에 전문 살충제 작업</span></div></div>'
+    + '<div class="tile"><span class="tn">2</span><div><b>전용 약제 투약</b><span>바퀴벌레 발견 주변에 전문 베이트제(먹이형 약제) 투약</span></div></div>'
+    + '<div class="tile"><span class="tn">3</span><div><b>모니터링 트랩 설치</b><span>가정 내 곳곳에 해충 모니터링 트랩 설치</span></div></div>'
+    + '<div class="tile"><span class="tn">4</span><div><b>박멸 및 서식 방지</b><span>기존 개체 박멸 및 내부 서식 재발 방지 처리</span></div></div>'
+    + '</div></div>';
+  h += '<div class="card" style="margin:0 0 12px;background:#eff6ff;border-color:#bfdbfe">'
+    + '<div class="about-h" style="color:#1e40af">📋 신청 후 진행 안내</div>'
+    + '<div style="font-size:13px;color:#1e3a8a;line-height:1.85">① 신청이 접수되면 <b>본사에서 직접 상담 전화</b>를 드립니다.<br>② 상담 후 <b>검증된 업체를 배정</b>하고, 담당 업체가 연락드려 방문 시간을 안내합니다.<br>③ 방문 작업이 끝나면 완료 처리되며, <b>내 신청 현황</b>에서 진행 상태를 확인하실 수 있습니다.</div></div>';
+  h += '<div class="ybox"><b>🔧 시설보완 서비스란?</b><br>① 유입 경로 시설 진단<br>② 시설 문제 발견 시 고객에게 해결 방안 제시<br>③ 구멍막음·테이핑·실리콘·문풍지·배수구 트랩 교체 등 유입 경로 차단<br><br>💰 <b>선택사항</b> · 상황에 따라 <b>1~3만원 예상</b> 추가 비용이 발생할 수 있습니다. 현장 진단 후 필요할 때만 업체에서 안내드립니다.</div>';
+  h += '<div class="rbox"><b>📢 방역 전 필수 안내사항</b><br><br>• 바퀴벌레는 어디든 들어갈 수 있어 시야에 없는 경우 못 잡을 수도 있습니다.<br><br>• 작업을 받는다고 한 마리도 안 보인다는 의미는 아니며, 유입 경로 차단, 전용 약제 작업 등으로 최대한 덜 보이고 내부 서식을 못 하게 막는 작업입니다.<br><br>• 개체가 너무 많거나 건물 문제가 심각한 경우 추가 작업이 필요할 수 있습니다.</div>';
+  // 검증 업체
+  h += '<div class="card" style="margin:0 0 12px"><div class="about-h">✅ 검증 업체</div>';
+  if (comps.length) {
+    comps.forEach(function(c){
+      h += '<div style="padding:9px 0;border-bottom:1px dashed #e8ebf0"><b style="font-size:14px">' + esc(c.name) + '</b><div class="reg-list">';
+      (c.areas || []).slice(0, 12).forEach(function(a){ h += '<span class="area-chip">' + esc(a) + '</span>'; });
+      if ((c.areas || []).length > 12) h += '<span class="area-chip">+' + ((c.areas || []).length - 12) + '</span>';
+      h += '</div></div>';
+    });
+    h += '<p class="fine">모든 업체는 본사가 직접 검증한 곳만 등록되어 있습니다.</p>';
+  } else {
+    h += '<p class="fine">검증 업체를 등록 준비 중입니다. 신청하시면 본사가 직접 상담해 배정해 드립니다.</p>';
+  }
+  h += '</div>';
+  // 사업자 확인
+  h += '<details class="acc"><summary>🏢 등록 업체 사업자 확인</summary><div class="acc-b">'
+    + '<div class="biz-row"><div><b>이서아빠해충방역</b><small>등록 업체</small></div></div>'
+    + '<img src="biz.jpg" alt="사업자등록증" loading="lazy" onerror="this.style.display=\'none\'">'
+    + '</div></details>';
+  // 대표 연락처
+  h += '<details class="acc"><summary>📞 플랫폼 대표 연락처</summary><div class="acc-b">'
+    + '<div class="call-pill ' + (p.callStatus === 'available' ? 'call-on' : 'call-off') + '">' + (p.callStatus === 'available' ? '🟢 지금 전화 상담 가능' : '⚪ 통화 가능 시간: 오전 10시 ~ 오후 10시') + '</div>'
+    + '<a href="tel:01025895746" class="btn btn-dark btn-block" style="text-decoration:none">📞 010-2589-5746 전화하기</a>'
+    + '<p class="fine">통화불가 시간: 오후 10시 ~ 오전 10시</p>'
+    + '</div></details>';
+  h += '<button class="btn btn-primary btn-block" onclick="go(\'book\')">방역 신청하기</button>';
+  h += '</div>';
+  $('sc-about').innerHTML = h;
+}
+
+// ── 로그인·비밀번호 설정
+function renderLogin(){
+  $('sc-login').innerHTML = '<div class="auth">'
+    + '<img src="emblem.jpg" class="auth-emblem" alt="">'
+    + '<h1>관리자 · 업체 로그인</h1>'
+    + '<p>마스터와 본사가 등록한 <b>검증 업체</b>만 로그인할 수 있습니다.<br>계정은 본사(마스터)가 발급합니다.</p>'
+    + '<div class="auth-box">'
+    + '<input id="login-id" placeholder="아이디" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">'
+    + '<input id="login-pw" type="password" placeholder="비밀번호" autocomplete="current-password" inputmode="text">'
+    + '<button class="btn btn-primary btn-block" id="login-btn" onclick="doLogin()">로그인</button>'
+    + '</div>'
+    + '<button class="btn auth-back" onclick="go(\'home\')">← 메인으로</button>'
+    + '</div>';
+  ['login-id', 'login-pw'].forEach(function(id){
+    var el = $(id);
+    if (el) el.onkeydown = function(ev){ if (ev.key === 'Enter') doLogin(); };
+  });
+}
+function doLogin(){
+  var id = $('login-id').value.trim(), pw = $('login-pw').value;
+  if (!id || !pw) return toast('아이디와 비밀번호를 입력하세요.');
+  var btn = $('login-btn'); if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+  api('login', {method:'POST', body:{id:id, password:pw}}).then(function(res){
+    var el = $('login-pw'); if (el) el.value = '';
+    if (res.needsSetup) { ST.setupToken = res.setupToken || ''; ST.setupName = res.name || ''; show('pwsetup'); return; }
+    finishLogin(res.user, res.token);
+  }).catch(function(e){
+    if (btn) { btn.disabled = false; btn.textContent = '로그인'; }
+    toast(e.message || '로그인에 실패했습니다.');
+  });
+}
+function finishLogin(user, token){
+  if (token) { ST.token = token; try { sessionStorage.setItem('eseo_token', token); } catch(e) {} }
+  ST.me = user; ST.role = user && user.role;
+  return loadState().then(function(){
+    NAV = [];
+    if (ST.role === 'master') { ST.adminTab = 'dash'; show('admin'); }
+    else show('company');
+    toast('환영합니다, ' + ((user && user.name) || '') + '님');
+  }).catch(function(e){ toast(e.message || '불러오지 못했습니다.'); });
+}
+function renderPwSetup(){
+  $('sc-pwsetup').innerHTML = '<div class="auth">'
+    + '<img src="emblem.jpg" class="auth-emblem" alt="">'
+    + '<h1>🔑 비밀번호 설정</h1>'
+    + '<p>' + (ST.setupName ? '<b>' + esc(ST.setupName) + '</b>님, ' : '') + '앞으로 사용할 새 비밀번호를 직접 정해 주세요.</p>'
+    + '<div class="auth-box">'
+    + '<input id="pws-new" type="password" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password" inputmode="text">'
+    + '<input id="pws-new2" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password" inputmode="text">'
+    + '<button class="btn btn-primary btn-block" onclick="submitPasswordSetup()">저장하고 시작하기</button>'
+    + '<p class="auth-note">비밀번호는 서버에 해시로만 저장됩니다. 화면이나 관리자도 다시 볼 수 없으니 꼭 기억해 주세요.</p>'
+    + '</div>'
+    + '<button class="btn auth-back" onclick="go(\'home\')">← 메인으로</button>'
+    + '</div>';
+}
+function submitPasswordSetup(){
+  var a = $('pws-new').value, b2 = $('pws-new2').value;
+  if (a.length < 6) return toast('비밀번호는 6자 이상이어야 합니다.');
+  if (a !== b2) return toast('두 비밀번호가 다릅니다.');
+  setupApi('password/setup', {password:a}).then(function(res){
+    ST.setupToken = '';
+    finishLogin(res.user, res.token);
+    toast('✅ 비밀번호를 저장했습니다.');
+  }).catch(function(e){ toast(e.message || '저장에 실패했습니다. 다시 로그인해 주세요.'); });
+}
+// 첫 로그인 비밀번호 설정은 Firebase 구조에서 쓰지 않는다(계정을 만들 때 비밀번호를 정함).
+function setupApi(path, body){ return FBAPI(path, body); }
+
+function askLogout(){ confirmBox('로그아웃', '로그아웃 하시겠습니까?', '로그아웃', doLogout); }
+function doLogout(){
+  api('logout', {method:'POST', body:{}}).catch(function(){}).then(function(){
+    ST.token = ''; ST.me = null; ST.role = null; ST.state = null; ST.stateJson = ''; ST.adminTab = 'dash';
+    try { sessionStorage.removeItem('eseo_token'); } catch(e) {}
+    NAV = [];
+    show('home');
+    loadPublic().then(function(){ if (ST.screen === 'home') renderHome(); });
+    toast('로그아웃 되었습니다.');
+  });
+}
+
+// ── 상태(로그인 후)
+function loadState(){
+  return api('state').then(function(res){
+    ST.state = res.state || null;
+    ST.stateJson = JSON.stringify(ST.state);
+    return ST.state;
+  }).catch(function(e){
+    if (e && e.status === 401) { ST.token = ''; ST.me = null; ST.role = null; try { sessionStorage.removeItem('eseo_token'); } catch(x) {} }
+    throw e;
+  });
+}
+function refreshState(silent){
+  if (!ST.token) return;
+  api('state').then(function(res){
+    var s = JSON.stringify(res.state || null);
+    if (s === ST.stateJson) return;
+    // 입력 중이거나 시트가 열려 있으면 이번 갱신은 건너뛴다(타이핑 방해 방지, 다음 주기에 다시 시도)
+    var ae = document.activeElement;
+    if (isSheetOpen() || (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA'))) return;
+    ST.state = res.state || null; ST.stateJson = s;
+    if (ST.screen === 'admin') { renderAdmin(); }
+    else if (ST.screen === 'company') { renderCompany(); }
+  }).catch(function(e){
+    if (e && e.status === 401) { ST.token = ''; ST.me = null; ST.role = null; try { sessionStorage.removeItem('eseo_token'); } catch(x) {} show('login'); toast('로그인이 만료되었습니다. 다시 로그인해 주세요.'); }
+  });
+}
+function afterState(res, msg){
+  if (res && res.state) { ST.state = res.state; ST.stateJson = JSON.stringify(res.state); }
+  if (ST.screen === 'admin') renderAdmin(); else if (ST.screen === 'company') renderCompany();
+  if (msg) toast(msg);
+}
+
+// ── 마스터 화면
+function renderAdmin(){
+  var s = ST.state;
+  if (!s || s.role !== 'master') return;
+  var st = s.stats || {};
+  var el = $('sc-admin');
+  el.innerHTML = '<header class="ahead"><div><div class="ahead-sub">마스터 관리</div>'
+    + '<div class="ahead-title">오늘 접수 <b>' + (st.today || 0) + '</b>건 · 배정 대기 <b class="' + ((st.new || 0) > 0 ? 'hot' : '') + '">' + (st.new || 0) + '</b>건</div></div>'
+    + '<button class="ahead-out" onclick="askLogout()">로그아웃</button></header>'
+    + '<nav class="atabs">'
+    +   tabBtn('dash', '📊 현황')
+    +   tabBtn('bk', '📋 접수', (st.new || 0))
+    +   tabBtn('co', '🏢 업체')
+    +   tabBtn('set', '⚙️ 설정')
+    + '</nav><div id="admin-body" class="apad"></div>';
+  renderAdminTab();
+}
+function tabBtn(id, label, badge){
+  return '<button class="atab' + (ST.adminTab === id ? ' on' : '') + '" onclick="setAdminTab(\'' + id + '\')">' + label + (badge ? ' <span class="dot-badge">' + badge + '</span>' : '') + '</button>';
+}
+function setAdminTab(t){ ST.adminTab = t; renderAdmin(); window.scrollTo(0, 0); }
+function stat(label, num, cls){ return '<div class="stat ' + (cls || '') + '"><div class="stat-n">' + num + '</div><div class="stat-l">' + label + '</div></div>'; }
+
+function renderAdminTab(){
+  var box = $('admin-body'); if (!box) return;
+  if (ST.adminTab === 'dash') box.innerHTML = adminDashHtml();
+  else if (ST.adminTab === 'bk') { box.innerHTML = adminBookingsHtml(); }
+  else if (ST.adminTab === 'co') box.innerHTML = adminCompaniesHtml();
+  else box.innerHTML = adminSettingsHtml();
+}
+function adminDashHtml(){
+  var s = ST.state, st = s.stats || {};
+  var bks = bookingsArray(s.bookings);
+  var pend = bks.filter(function(x){ return x.status === '접수중'; });
+  var act = bks.filter(function(x){ return ['배정완료','수락됨','연락중','이동중','작업중'].indexOf(x.status) >= 0; });
+  var h = '<div class="stats">'
+    + stat('배정 대기', st.new || 0, (st.new || 0) > 0 ? 'hot' : '')
+    + stat('진행 중', st.active || 0)
+    + stat('수락 대기', st.assignedWait || 0)
+    + stat('오늘 접수', st.today || 0)
+    + stat('오늘 완료', st.doneToday || 0)
+    + stat('검증 업체', (st.activeCompanies || 0) + '/' + (st.companies || 0))
+    + '</div>';
+  h += '<div class="sec-head"><h3>🚨 배정 대기 <span class="cnt">' + pend.length + '</span></h3></div>';
+  if (!pend.length) h += '<div class="empty">배정 대기 중인 신청이 없습니다.</div>';
+  else pend.forEach(function(x){ h += adminBookingCard(x); });
+  h += '<div class="sec-head"><h3>진행 중 <span class="cnt">' + act.length + '</span></h3></div>';
+  if (!act.length) h += '<div class="empty">진행 중인 신청이 없습니다.</div>';
+  else act.forEach(function(x){ h += adminBookingCard(x); });
+  return h;
+}
+function adminBookingCard(x){
+  var q = x.quote || null;
+  var comp = x.companyName || x.workerName || '';
+  var st = x.status || '';
+  var final = (st === '완료' || st === '취소');
+  var active = ['배정완료','수락됨','연락중','이동중','작업중'].indexOf(st) >= 0;
+  var h = '<div class="bk-card">';
+  h += '<div class="bk-top"><div class="bk-who">' + esc(x.name || '') + '<span class="bk-code">#' + esc(x.code || '') + '</span></div>' + statusBadge(st) + '</div>';
+  h += '<div class="bk-lines">';
+  h += '<div><i>📞</i><a href="tel:' + telNum(x.phone) + '">' + esc(x.phone || '') + '</a></div>';
+  h += '<div><i>📍</i><span>' + esc(x.address || ((x.region || '') + ' ' + (x.detail || ''))) + '</span></div>';
+  h += '<div><i>🏠</i><span>' + esc(x.size || '') + (q && q.amount != null ? ' · <b class="amt">' + won(q.amount) + '</b>' + (q.night ? ' <span class="night-tag">야간</span>' : '') : '') + '</span></div>';
+  if (x.facilityRequest) h += '<div><i>🔧</i><span>시설보완 요청' + (q && q.amount != null ? ' <small>(1~3만원 예상)</small>' : '') + '</span></div>';
+  if (x.memo) h += '<div><i>📝</i><span>' + esc(x.memo) + '</span></div>';
+  h += '<div class="bk-date">' + esc(x.dateStr || '') + '</div>';
+  h += '</div>';
+  if (comp) h += '<div class="bk-company">🏢 ' + esc(comp) + (x.companyPhone ? ' · ' + esc(x.companyPhone) : '') + '</div>';
+  if (x.lastDecline && st === '접수중') {
+    h += '<div class="declined">↩︎ 최근 수락 불가: ' + esc(x.lastDecline.by || '') + (x.lastDecline.reason ? ' — ' + esc(x.lastDecline.reason) : '') + '</div>';
+  }
+  h += '<div class="bk-actions">';
+  if (!final) h += '<button class="btn btn-sm btn-dark" onclick="openAssignSheet(\'' + x._k + '\')">' + (comp ? '업체 재배정' : '업체 배정') + '</button>';
+  if (active) h += '<button class="btn btn-sm btn-line" onclick="askUnassign(\'' + x._k + '\')">배정 해제</button>';
+  h += '<button class="btn btn-sm btn-line" onclick="openStatusSheet(\'' + x._k + '\')">상태 변경</button>';
+  h += '<button class="btn btn-sm btn-danger" onclick="askDeleteBooking(\'' + x._k + '\')">삭제</button>';
+  h += '</div></div>';
+  return h;
+}
+function adminBookingsHtml(){
+  var bks = bookingsArray(ST.state.bookings);
+  var f = ST.adminFilter, q = (ST.adminQuery || '').trim().toLowerCase();
+  function pass(x){
+    var st = x.status || '';
+    if (f === 'wait' && st !== '접수중') return false;
+    if (f === 'active' && ['배정완료','수락됨','연락중','이동중','작업중'].indexOf(st) < 0) return false;
+    if (f === 'done' && st !== '완료') return false;
+    if (f === 'cancel' && st !== '취소') return false;
+    if (q) {
+      var hay = [x.name, x.phone, x.code, x.address, x.region, x.companyName, x.workerName, x.memo].join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+  var list = bks.filter(pass);
+  var h = '<div class="filter-row">';
+  [['all','전체'],['wait','배정 대기'],['active','진행 중'],['done','완료'],['cancel','취소']].forEach(function(fc){
+    h += '<button class="fchip' + (f === fc[0] ? ' on' : '') + '" onclick="setAdminFilter(\'' + fc[0] + '\')">' + fc[1] + '</button>';
+  });
+  h += '</div><div class="search-half"><input class="fld" id="admin-search" placeholder="🔍 이름 · 연락처 · 예약번호 · 주소 검색" value="' + esc(ST.adminQuery) + '" autocomplete="off" oninput="setAdminQuery(this.value)"></div>';
+  h += '<div style="margin:0 16px 8px;font-size:12.5px;color:#667085">' + list.length + '건</div>';
+  if (!list.length) h += '<div class="empty">조건에 맞는 신청이 없습니다.</div>';
+  var shown = list.slice(0, ST.adminLimit);
+  shown.forEach(function(x){ h += adminBookingCard(x); });
+  if (list.length > shown.length) h += '<div style="padding:0 14px 8px"><button class="btn btn-line btn-block" onclick="moreAdmin()">더 보기 (' + (list.length - shown.length) + ')</button></div>';
+  return h;
+}
+function setAdminFilter(f){ ST.adminFilter = f; ST.adminLimit = 20; renderAdminTab(); }
+function setAdminQuery(v){ ST.adminQuery = v; ST.adminLimit = 20; var el = $('admin-search'); var pos = el ? el.selectionStart : null; renderAdminTab(); var e2 = $('admin-search'); if (e2) { e2.focus(); try { e2.setSelectionRange(pos, pos); } catch(e) {} } }
+function moreAdmin(){ ST.adminLimit += 20; renderAdminTab(); }
+
+function adminCompaniesHtml(){
+  var s = ST.state;
+  var list = Object.keys(s.companies || {}).map(function(k){ var o = {}; for (var f in s.companies[k]) o[f] = s.companies[k][f]; o._k = k; return o; });
+  list.sort(function(a, b){ return (a.createdAt || 0) - (b.createdAt || 0); });
+  var bks = bookingsArray(s.bookings);
+  var h = '<div class="row-btns" style="margin:0 14px 12px"><button class="btn btn-primary" onclick="openCompanyForm(null)">＋ 검증 업체 등록</button></div>';
+  h += '<div style="margin:0 16px 8px;font-size:12.5px;color:#667085">검증 업체 ' + list.length + '곳 · 활성 ' + (s.stats.activeCompanies || 0) + '곳</div>';
+  if (!list.length) h += '<div class="empty">등록된 검증 업체가 없습니다.<br>위 버튼으로 업체 계정을 만들어 주세요.</div>';
+  list.forEach(function(u){
+    var act = 0, done = 0;
+    bks.forEach(function(b){ if (b.assignedTo === u._k) { if (['배정완료','수락됨','연락중','이동중','작업중'].indexOf(b.status) >= 0) act++; else if (b.status === '완료') done++; } });
+    var on = u.status === 'approved';
+    h += '<div class="co-card">'
+      + '<div class="co-top"><div class="co-name">' + esc(u.name || '') + '</div>' + (on ? '<span class="badge b-done">활성</span>' : '<span class="badge b-cancel">정지</span>') + '</div>'
+      + '<div class="co-meta">' + (u.owner ? '대표 ' + esc(u.owner) + ' · ' : '') + '<a href="tel:' + telNum(u.phone) + '">' + esc(u.phone || '') + '</a><br>아이디 <b>' + esc(u.id || '') + '</b>'
+      + (u.hasPassword ? '' : ' · <span style="color:#b45309;font-weight:700">첫 로그인 때 비밀번호 설정</span>') + '</div>'
+      + '<div class="co-areas">' + (u.areas || []).map(function(a){ return '<span class="area-chip">' + esc(a) + '</span>'; }).join('') + '</div>'
+      + '<div class="co-stats"><span>배정 중 <b>' + act + '</b></span><span>완료 <b>' + done + '</b></span></div>'
+      + '<div class="bk-actions">'
+      + '<button class="btn btn-sm btn-dark" onclick="openCompanyForm(\'' + u._k + '\')">수정</button>'
+      + '<button class="btn btn-sm btn-line" onclick="openCompanyPw(\'' + u._k + '\')">비밀번호</button>'
+      + '<button class="btn btn-sm btn-line" onclick="toggleCompanyStatus(\'' + u._k + '\',\'' + (on ? 'suspended' : 'approved') + '\')">' + (on ? '정지' : '재개') + '</button>'
+      + '<button class="btn btn-sm btn-danger" onclick="askDeleteCompany(\'' + u._k + '\')">삭제</button>'
+      + '</div></div>';
+  });
+  return h;
+}
+function renderAdminSettingsHtmlInit(){}
+function adminSettingsHtml(){
+  var s = ST.state || {};
+  var notice = s.notice || {};
+  return '<div class="set-card"><h3>📢 공지사항</h3>'
+    + '<textarea id="set-notice-text" placeholder="공지 내용">' + esc(notice.text || '') + '</textarea>'
+    + '<label class="chk" style="margin:10px 0 0"><input type="checkbox" id="set-notice-on" ' + (notice.enabled !== false ? 'checked' : '') + '><span><b>앱 첫 화면에 공지 띄우기</b></span></label>'
+    + '<button class="btn btn-dark btn-block" style="margin-top:10px" onclick="saveNotice()">공지 저장</button></div>'
+    + '<div class="set-card"><h3>📞 대표 통화 상태</h3>'
+    + '<div class="seg"><button id="cs-avail" class="on-avail ' + (s.callStatus === 'available' ? 'on' : '') + '" onclick="setCallStatus(\'available\')">🟢 통화가능</button>'
+    + '<button id="cs-busy" class="on-busy ' + (s.callStatus !== 'available' ? 'on' : '') + '" onclick="setCallStatus(\'busy\')">🔕 통화불가</button></div>'
+    + '<p class="form-hint">고객 화면의 대표 연락처 안내에 표시됩니다.</p></div>'
+    + '<div class="set-card"><h3>🔑 내 계정</h3>'
+    + '<div class="co-meta" style="margin-bottom:10px">마스터 아이디 <b>' + esc(s.me && s.me.id || '') + '</b></div>'
+    + '<button class="btn btn-line btn-block" onclick="openMyPw()">내 비밀번호 변경</button></div>'
+    + '<div style="padding:4px 14px"><button class="btn btn-danger btn-block" onclick="askLogout()">로그아웃</button></div>'
+    + '<p class="fine" style="text-align:center;padding:8px 16px 0">24시 바퀴벌레 긴급출동 · 마스터 관리 화면</p>';
+}
+function saveNotice(){
+  var t = $('set-notice-text').value, on = $('set-notice-on').checked;
+  api('admin/notice', {body:{text:t, enabled:on}}).then(function(res){ afterState(res, '✅ 공지를 저장했습니다.'); }).catch(errToast);
+}
+function setCallStatus(st){
+  api('admin/callstatus', {body:{status:st}}).then(function(res){ afterState(res, st === 'available' ? '통화가능으로 바꿨습니다.' : '통화불가로 바꿨습니다.'); }).catch(errToast);
+}
+function openMyPw(){
+  openDialog('<div class="dlg"><h3>🔑 내 비밀번호 변경</h3>'
+    + '<div class="form-fld"><input class="fld" id="mypw-cur" type="password" placeholder="현재 비밀번호" autocomplete="current-password"></div>'
+    + '<div class="form-fld"><input class="fld" id="mypw-new" type="password" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password"></div>'
+    + '<div class="form-fld"><input class="fld" id="mypw-new2" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password"></div>'
+    + '<div class="dlg-btns"><button class="btn btn-ghost" onclick="closeSheet()">취소</button><button class="btn btn-primary" onclick="submitMyPw()">변경</button></div></div>');
+}
+function submitMyPw(){
+  var cur = $('mypw-cur').value, n1 = $('mypw-new').value, n2 = $('mypw-new2').value;
+  if (n1.length < 6) return toast('새 비밀번호는 6자 이상이어야 합니다.');
+  if (n1 !== n2) return toast('두 비밀번호가 다릅니다.');
+  api('password/change', {body:{current:cur, password:n1}}).then(function(){
+    closeSheet(); toast('✅ 비밀번호를 변경했습니다.');
+  }).catch(errToast);
+}
+
+// ── 업체 배정 / 상태 변경
+function openAssignSheet(bkKey){
+  var s = ST.state; if (!s) return;
+  var b = s.bookings[bkKey]; if (!b) return;
+  var list = Object.keys(s.companies || {}).map(function(k){ var o = {}; for (var f in s.companies[k]) o[f] = s.companies[k][f]; o._k = k; return o; })
+    .filter(function(u){ return u.status === 'approved'; });
+  list.sort(function(a, b2){ return (a.name || '').localeCompare(b2.name || ''); });
+  var bks = bookingsArray(s.bookings);
+  var h = '<div class="sheet-head"><h3>업체 배정 · ' + esc(b.name || '') + ' <small style="font-weight:700;color:#667085">' + esc(b.region || '') + '</small></h3><button class="iconbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div><div class="sheet-body">';
+  if (!list.length) {
+    h += '<div class="empty">활성 상태인 검증 업체가 없습니다. 먼저 업체를 등록해 주세요.</div>';
+  } else {
+    h += '<div class="pick-co">';
+    list.forEach(function(u){
+      var load = 0;
+      bks.forEach(function(x){ if (x.assignedTo === u._k && ['배정완료','수락됨','연락중','이동중','작업중'].indexOf(x.status) >= 0) load++; });
+      var match = areaMatches(u.areas || [], b.region || '');
+      h += '<button class="pick-item" onclick="doAssign(\'' + bkKey + '\',\'' + u._k + '\')">'
+        + '<div class="pi-top"><span class="pi-name">' + esc(u.name || '') + '</span>' + (match ? '<span class="match-tag">지역 일치</span>' : '') + (b.assignedTo === u._k ? '<span class="match-tag" style="background:#e0e7ff;color:#3730a3">현재 배정</span>' : '') + '</div>'
+        + '<div class="pi-meta">' + esc((u.areas || []).join(', ')) + '</div>'
+        + '<div class="pi-meta">대표 ' + esc(u.owner || '-') + ' · ' + esc(u.phone || '') + ' · 배정 중 ' + load + '건</div>'
+        + '</button>';
+    });
+    h += '</div><p class="form-hint" style="margin-top:10px">업체를 누르면 바로 배정됩니다. 배정된 업체 화면에 이 신청이 나타납니다.</p>';
+  }
+  h += '</div>';
+  setSheet(h);
+}
+function doAssign(bkKey, coKey){
+  var s = ST.state;
+  var b = s.bookings[bkKey] || {};
+  var co = (s.companies || {})[coKey] || {};
+  if (b.assignedTo && b.assignedTo !== coKey) {
+    confirmBox('업체 재배정', '<b>' + esc(b.name) + '</b> 신청을 <b>' + esc(co.name) + '</b>에 다시 배정할까요?', '재배정', function(){ assignApi(bkKey, coKey); });
+    return;
+  }
+  assignApi(bkKey, coKey);
+}
+function assignApi(bkKey, coKey){
+  var coName = ((ST.state.companies || {})[coKey] || {}).name || '업체';
+  api('admin/assign', {body:{booking:bkKey, company:coKey}}).then(function(res){ closeSheet(); afterState(res, '✅ ' + coName + '에 배정했습니다.'); }).catch(function(e){ closeSheet(); errToast(e); });
+}
+function askUnassign(bkKey){
+  confirmBox('배정 해제', '배정을 해제하고 다시 <b>배정 대기</b>로 되돌릴까요?', '배정 해제', function(){
+    api('admin/unassign', {body:{booking:bkKey}}).then(function(res){ afterState(res, '배정을 해제했습니다.'); }).catch(errToast);
+  }, true);
+}
+function openStatusSheet(bkKey){
+  var b = (ST.state.bookings || {})[bkKey]; if (!b) return;
+  var sts = ['접수중','배정완료','수락됨','연락중','이동중','작업중','완료','취소'];
+  var h = '<div class="sheet-head"><h3>상태 변경 · ' + esc(b.name || '') + '</h3><button class="iconbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div><div class="sheet-body"><div class="pick-co">';
+  sts.forEach(function(st){
+    h += '<button class="pick-item" onclick="doAdminStatus(\'' + bkKey + '\',\'' + st + '\')"><div class="pi-top"><span class="pi-name">' + esc(st) + '</span>' + (b.status === st ? '<span class="match-tag" style="background:#e0e7ff;color:#3730a3">현재</span>' : '') + '</div></button>';
+  });
+  h += '</div></div>';
+  setSheet(h);
+}
+function doAdminStatus(bkKey, st){
+  api('admin/booking/' + encodeURIComponent(bkKey) + '/status', {body:{status:st}}).then(function(res){ closeSheet(); afterState(res, '상태: ' + st); }).catch(function(e){ closeSheet(); errToast(e); });
+}
+function askDeleteBooking(bkKey){
+  var b = (ST.state.bookings || {})[bkKey] || {};
+  confirmBox('신청 삭제', '<b>' + esc(b.name || '') + ' (' + esc(b.phone || '') + ')</b> 신청을 삭제할까요?<br>삭제하면 되돌릴 수 없습니다.', '삭제', function(){
+    api('admin/booking/' + encodeURIComponent(bkKey) + '/delete', {method:'POST', body:{}}).then(function(res){ afterState(res, '삭제했습니다.'); }).catch(errToast);
+  }, true);
+}
+
+// ── 업체 관리(마스터)
+function openCompanyForm(key){
+  var s = ST.state;
+  if (key) {
+    var u = (s.companies || {})[key]; if (!u) return;
+    ST.companyDraft = {key:key, id:u.id || '', name:u.name || '', owner:u.owner || '', phone:u.phone || '', pw:'', areas:(u.areas || []).slice()};
+  } else {
+    // 등록된 검증 업체가 없으면 본인 사업체(이서아빠해충방역) 정보를 기본값으로 채워 준다 — 비밀번호는 마스터가 직접 정한다.
+    var none = !Object.keys((s && s.companies) || {}).length;
+    ST.companyDraft = none
+      ? {key:null, id:FB_SEED_COMPANY.id, name:FB_SEED_COMPANY.name, owner:FB_SEED_COMPANY.owner, phone:FB_SEED_COMPANY.phone, pw:'', areas:FB_SEED_COMPANY.areas.slice()}
+      : {key:null, id:'', name:'', owner:'', phone:'', pw:'', areas:[]};
+  }
+  renderCompanyForm();
+}
+function renderCompanyForm(){
+  var d = ST.companyDraft; if (!d) return;
+  var isNew = !d.key;
+  var h = '<div class="sheet-head"><h3>' + (isNew ? '검증 업체 등록' : '업체 정보 수정') + '</h3><button class="iconbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div><div class="sheet-body">'
+    + '<div class="form-fld"><label>업체명 <span class="req">*</span></label><input class="fld" id="cf-name" value="' + esc(d.name) + '" placeholder="예) 이서아빠해충방역" oninput="ST.companyDraft.name=this.value"></div>'
+    + '<div class="form-fld"><label>대표자</label><input class="fld" id="cf-owner" value="' + esc(d.owner) + '" placeholder="대표 성함" oninput="ST.companyDraft.owner=this.value"></div>'
+    + '<div class="form-fld"><label>업체 연락처 <span class="req">*</span></label><input class="fld" id="cf-phone" type="tel" value="' + esc(d.phone) + '" placeholder="010-0000-0000" inputmode="tel" oninput="ST.companyDraft.phone=this.value"></div>'
+    + '<div class="form-fld"><label>로그인 아이디 ' + (isNew ? '<span class="req">*</span>' : '') + '</label><input class="fld" id="cf-id" value="' + esc(d.id) + '" placeholder="영문·숫자 3~20자" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (isNew ? 'oninput="ST.companyDraft.id=this.value"' : 'disabled') + '></div>'
+    + (isNew ? '<div class="form-fld"><label>초기 비밀번호 <span class="req">*</span></label><input class="fld" id="cf-pw" type="text" value="' + esc(d.pw) + '" placeholder="6자 이상 (업체와 함께 쓸 로그인 비밀번호)" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="ST.companyDraft.pw=this.value"><div class="form-hint">업체가 로그인할 때 쓸 비밀번호입니다. 업체는 로그인한 뒤 직접 바꿀 수 있습니다.</div></div>' : '')
+    + '<div class="form-fld"><label>활동 지역 <span class="req">*</span></label>'
+    +   '<button class="select-btn' + (d.areas.length ? ' has' : '') + '" onclick="openRegionPicker(\'company\')">' + (d.areas.length ? d.areas.length + '개 지역 선택됨' : '지역을 선택하세요') + '<span>▾</span></button>'
+    +   (d.areas.length ? '<div class="chips-edit">' + d.areas.map(function(a){ return '<span class="chip-rm">' + esc(a) + '<button onclick="rmArea(\'' + esc(a).replace(/'/g, "\\'") + '\')">✕</button></span>'; }).join('') + '</div>' : '')
+    +   '<div class="form-hint">시·군·구를 하나씩 고르거나, 지역 이름(예: 서울, 경기남부)을 눌러 그 지역 전체를 선택할 수 있습니다.</div>'
+    + '</div>'
+    + '</div><div class="sheet-foot"><button class="btn btn-primary btn-block" onclick="saveCompany()">' + (isNew ? '업체 등록' : '저장') + '</button></div>';
+  setSheet(h);
+}
+function rmArea(a){ if (!ST.companyDraft) return; ST.companyDraft.areas = ST.companyDraft.areas.filter(function(x){ return x !== a; }); renderCompanyForm(); }
+function toggleArea(a){
+  var d = ST.companyDraft; if (!d) return;
+  var i = d.areas.indexOf(a);
+  if (i >= 0) d.areas.splice(i, 1); else d.areas.push(a);
+  drawRegionSheet();
+}
+function saveCompany(){
+  var d = ST.companyDraft; if (!d) return;
+  var body = {name:(d.name || '').trim(), owner:(d.owner || '').trim(), phone:(d.phone || '').trim(), areas:d.areas || []};
+  if (!body.name) return toast('업체명을 입력하세요.');
+  if (digits(body.phone).length < 9) return toast('업체 연락처를 확인해 주세요.');
+  if (!body.areas.length) return toast('활동 지역을 하나 이상 선택하세요.');
+  var p;
+  if (!d.key) {
+    body.id = (d.id || '').trim();
+    if (!/^[A-Za-z0-9_.-]{3,20}$/.test(body.id)) return toast('아이디는 영문·숫자 3~20자로 정해 주세요.');
+    if (!d.pw || d.pw.length < 6) return toast('초기 비밀번호를 6자 이상으로 정해 주세요.');
+    body.password = d.pw;
+    p = api('admin/companies', {body:body});
+  } else {
+    p = api('admin/companies/' + encodeURIComponent(d.key), {body:body});
+  }
+  p.then(function(res){ closeSheet(); ST.companyDraft = null; afterState(res, d.key ? '✅ 업체 정보를 저장했습니다.' : '✅ 검증 업체를 등록했습니다.'); }).catch(errToast);
+}
+function openCompanyPw(key){
+  ST.pwKey = key;
+  var u = ((ST.state.companies || {})[key] || {});
+  openDialog('<div class="dlg"><h3>🔑 비밀번호 재설정</h3><p><b>' + esc(u.name || '') + '</b> 업체의 비밀번호를 바꿉니다. 무료 구조에서는 본인이 정한 현재 비밀번호를 알아야 새 비밀번호로 바꿀 수 있습니다(업체가 이미 바꿨다면 업체가 직접 변경해야 합니다).</p>'
+    + '<div class="form-fld"><input class="fld" id="cpw-cur" type="text" placeholder="업체의 현재 비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'
+    + '<div class="form-fld"><input class="fld" id="cpw-new" type="text" placeholder="새 비밀번호 (6자 이상)" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'
+    + '<div class="dlg-btns"><button class="btn btn-ghost" onclick="closeSheet()">취소</button><button class="btn btn-primary" onclick="submitCompanyPw()">변경</button></div></div>');
+}
+function submitCompanyPw(){
+  var cur = $('cpw-cur').value, pw = $('cpw-new').value;
+  if (!cur) return toast('업체의 현재 비밀번호를 입력하세요.');
+  if (pw.length < 6) return toast('새 비밀번호는 6자 이상이어야 합니다.');
+  api('admin/companies/' + encodeURIComponent(ST.pwKey) + '/password', {body:{current:cur, password:pw}}).then(function(res){ closeSheet(); afterState(res, '✅ 비밀번호를 변경했습니다. 업체에 알려 주세요.'); }).catch(errToast);
+}
+function toggleCompanyStatus(key, to){
+  var u = ((ST.state.companies || {})[key] || {});
+  function run(){
+    api('admin/companies/' + encodeURIComponent(key) + '/status', {body:{status:to}}).then(function(res){ afterState(res, to === 'approved' ? '업체를 재개했습니다.' : '업체를 정지했습니다.'); }).catch(errToast);
+  }
+  if (to === 'suspended') confirmBox('업체 정지', '<b>' + esc(u.name || '') + '</b> 업체를 정지할까요?<br>정지하면 이 업체는 로그인할 수 없고 검증 업체 목록에서도 빠집니다.', '정지', run, true);
+  else run();
+}
+function askDeleteCompany(key){
+  var u = ((ST.state.companies || {})[key] || {});
+  confirmBox('업체 삭제', '<b>' + esc(u.name || '') + '</b> 업체 계정을 삭제할까요?<br>되돌릴 수 없습니다.', '삭제', function(){
+    api('admin/companies/' + encodeURIComponent(key) + '/delete', {method:'POST', body:{}}).then(function(res){ afterState(res, '업체를 삭제했습니다.'); }).catch(errToast);
+  }, true);
+}
+
+// ── 지역 선택 시트
+function openRegionPicker(mode){
+  ST.regionMode = mode;
+  if (mode === 'book' && ST.book && ST.book.region) { var g = regionGroupOf(ST.book.region); if (g) ST.regionGroup = g; }
+  drawRegionSheet();
+}
+function drawRegionSheet(){
+  var mode = ST.regionMode;
+  var g = ST.regionGroup || '서울';
+  if (!REGIONS[g]) g = '서울';
+  var h = '<div class="sheet-head"><h3>' + (mode === 'book' ? '지역 선택' : '활동 지역 선택') + '</h3><button class="iconbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div><div class="gtabs">';
+  GROUP_ORDER.forEach(function(name){
+    h += '<button class="gtab' + (name === g ? ' on' : '') + '" onclick="ST.regionGroup=\'' + name + '\';drawRegionSheet()">' + name + '</button>';
+  });
+  h += '</div><div class="sheet-body">';
+  if (mode === 'book') {
+    var cur = (ST.book && ST.book.region) || '';
+    h += '<div class="dist-grid">';
+    (REGIONS[g] || []).forEach(function(d){
+      h += '<button class="dist' + (cur === d ? ' sel' : '') + '" onclick="pickBookRegion(\'' + d + '\')">' + esc(d) + '</button>';
+    });
+    h += '</div>';
+  } else {
+    var areas = (ST.companyDraft && ST.companyDraft.areas) || [];
+    var allSel = areas.indexOf(g) >= 0;
+    h += '<button class="dist all' + (allSel ? ' sel' : '') + '" onclick="toggleArea(\'' + g + '\')">' + g + ' 전체' + (allSel ? ' ✓' : '') + '</button><div class="dist-grid">';
+    (REGIONS[g] || []).forEach(function(d){
+      var sel = areas.indexOf(d) >= 0;
+      h += '<button class="dist' + (sel ? ' sel' : '') + '" onclick="toggleArea(\'' + d + '\')">' + esc(d) + (sel ? ' ✓' : '') + '</button>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  if (mode !== 'book') {
+    h += '<div class="sheet-foot"><button class="btn btn-primary btn-block" onclick="closeSheet();renderCompanyForm()">선택 완료 (' + ((ST.companyDraft && ST.companyDraft.areas.length) || 0) + '개)</button></div>';
+  }
+  setSheet(h);
+  var on = document.querySelector('.gtab.on');
+  if (on && on.scrollIntoView) { try { on.scrollIntoView({inline:'center', block:'nearest'}); } catch(e) {} }
+}
+
+// ── 업체 화면
+function renderCompany(){
+  var s = ST.state;
+  if (!s || s.role !== 'company') return;
+  var st = s.stats || {};
+  var bks = bookingsArray(s.bookings);
+  var waiting = bks.filter(function(b){ return b.status === '배정완료'; });
+  var doing = bks.filter(function(b){ return ['수락됨','연락중','이동중','작업중'].indexOf(b.status) >= 0; });
+  var done = bks.filter(function(b){ return b.status === '완료'; }).slice(0, 10);
+  var me = s.me || {};
+  var h = '<header class="ahead company"><div><div class="ahead-sub">검증 업체' + (me.owner ? ' · 대표 ' + esc(me.owner) : '') + '</div>'
+    + '<div class="ahead-title">' + esc(me.name || '') + '</div></div>'
+    + '<button class="ahead-out" onclick="askLogout()">로그아웃</button></header>'
+    + '<div class="apad">'
+    + '<div class="stats">' + stat('새 배정', waiting.length, waiting.length ? 'hot' : '') + stat('진행 중', doing.length) + stat('오늘 완료', st.doneToday || 0) + '</div>';
+  h += '<div class="sec-head"><h3>🔔 새 배정 <span class="cnt">' + waiting.length + '</span></h3></div>';
+  if (!waiting.length) h += '<div class="empty">새로 배정된 작업이 없습니다.</div>';
+  waiting.forEach(function(b){ h += companyCard(b); });
+  h += '<div class="sec-head"><h3>진행 중 <span class="cnt">' + doing.length + '</span></h3></div>';
+  if (!doing.length) h += '<div class="empty">진행 중인 작업이 없습니다.</div>';
+  doing.forEach(function(b){ h += companyCard(b); });
+  if (done.length) {
+    h += '<div class="sec-head"><h3>완료 <span class="cnt">' + done.length + '</span></h3></div>';
+    done.forEach(function(b){ h += companyCard(b); });
+  }
+  h += '</div>';
+  $('sc-company').innerHTML = h;
+}
+function companyCard(b){
+  var q = b.quote || null;
+  var st = b.status || '';
+  var h = '<div class="bk-card">';
+  h += '<div class="bk-top"><div class="bk-who">' + esc(b.name || '') + '<span class="bk-code">#' + esc(b.code || '') + '</span></div>' + statusBadge(st) + '</div>';
+  h += '<div class="bk-lines">';
+  h += '<div><i>📞</i><a href="tel:' + telNum(b.phone) + '">' + esc(b.phone || '') + '</a></div>';
+  h += '<div><i>📍</i><span>' + esc(b.address || ((b.region || '') + ' ' + (b.detail || ''))) + '</span></div>';
+  h += '<div><i>🏠</i><span>' + esc(b.size || '') + (q && q.amount != null ? ' · <b class="amt">' + won(q.amount) + '</b>' + (q.night ? ' <span class="night-tag">야간</span>' : '') : '') + '</span></div>';
+  if (b.facilityRequest) h += '<div><i>🔧</i><span>시설보완 요청 (1~3만원 예상)</span></div>';
+  if (b.memo) h += '<div><i>📝</i><span>' + esc(b.memo) + '</span></div>';
+  h += '<div class="bk-date">' + esc(b.dateStr || '') + '</div>';
+  h += '</div>';
+  if (st === '배정완료') {
+    h += '<div class="bk-actions">'
+      + '<button class="btn btn-sm btn-primary" style="flex:1;min-height:46px;font-size:15px" onclick="companySetStatus(\'' + b._k + '\',\'수락됨\')">수락하기</button>'
+      + '<button class="btn btn-sm btn-line" style="min-height:46px" onclick="askDecline(\'' + b._k + '\')">수락 불가</button>'
+      + '</div>';
+  } else if (NEXT_LABEL[st]) {
+    var nxt = {'수락됨':'연락중','연락중':'이동중','이동중':'작업중','작업중':'완료'}[st];
+    h += '<div class="bk-actions"><button class="btn btn-sm btn-dark" style="flex:1;min-height:46px;font-size:15px" onclick="companySetStatus(\'' + b._k + '\',\'' + nxt + '\')">' + NEXT_LABEL[st] + '</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+function companySetStatus(bkKey, st){
+  function run(){
+    api('company/booking/' + encodeURIComponent(bkKey) + '/status', {body:{status:st}}).then(function(res){ afterState(res, '상태: ' + st); }).catch(errToast);
+  }
+  if (st === '완료') confirmBox('작업 완료', '작업을 <b>완료</b> 처리할까요?<br>완료 후에는 마스터만 변경할 수 있습니다.', '완료 처리', run);
+  else run();
+}
+function askDecline(bkKey){
+  confirmBox('수락 불가', '이 배정을 수락하기 어렵다고 본사에 알릴까요?<br>신청은 다시 <b>배정 대기</b>로 돌아갑니다.', '수락 불가', function(){
+    api('company/booking/' + encodeURIComponent(bkKey) + '/decline', {body:{reason:''}}).then(function(res){ afterState(res, '본사에 수락 불가를 알렸습니다.'); }).catch(errToast);
+  }, true);
+}
+
+// ── 주기 갱신
+function syncPoll(){
+  if (ST.poll) { clearInterval(ST.poll); ST.poll = null; }
+  if (ST.screen === 'admin' || ST.screen === 'company') {
+    ST.poll = setInterval(function(){ if (!document.hidden && !isSheetOpen()) refreshState(true); }, 6000);
+  } else if (ST.screen === 'lookup' && ST.lookupDone) {
+    ST.poll = setInterval(function(){ if (!document.hidden && !isSheetOpen()) doLookup(true); }, 20000);
+  }
+}
+
+// ── 시작
+function boot(){
+  // 주소로 바로 열기(예: #book, #login)는 지원하지 않고 늘 홈에서 시작
+  window.onhashchange = function(){};
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) return;
+    if (ST.screen === 'admin' || ST.screen === 'company') refreshState(true);
+    else if (ST.screen === 'home') loadPublic().then(function(){ if (ST.screen === 'home') renderHome(); });
+    else if (ST.screen === 'about') loadPublic().then(function(){ if (ST.screen === 'about') renderAbout(); });
+  });
+  show('home');
+  loadPublic().then(function(){
+    if (ST.screen === 'home') renderHome();
+    else if (ST.screen === 'about') renderAbout();
+    else if (ST.screen === 'book') { /* sizes loaded: re-render only when empty */ }
+  });
+  fbInitAuth();   // 저장된 로그인 세션(이메일 계정)이 있으면 Firebase Auth 가 알려 준다
+}
+
+// onclick 등 인라인 핸들러에서 쓰는 전역
+window.ST = ST;
+window.go = go; window.back = back; window.goHome = goHome; window.show = show;
+window.openNotice = openNotice; window.closeNotice = closeNotice;
+window.closeSheet = closeSheet; window.runConfirm = runConfirm;
+window.pickSize = pickSize; window.pickBookRegion = pickBookRegion; window.submitBooking = submitBooking;
+window.renderQuoteBar = renderQuoteBar; window.renderBook = renderBook;
+window.doLookup = doLookup; window.doLogin = doLogin; window.submitPasswordSetup = submitPasswordSetup;
+window.askLogout = askLogout; window.doLogout = doLogout;
+window.setAdminTab = setAdminTab; window.setAdminFilter = setAdminFilter; window.setAdminQuery = setAdminQuery; window.moreAdmin = moreAdmin;
+window.openAssignSheet = openAssignSheet; window.doAssign = doAssign; window.askUnassign = askUnassign;
+window.openStatusSheet = openStatusSheet; window.doAdminStatus = doAdminStatus; window.askDeleteBooking = askDeleteBooking;
+window.openCompanyForm = openCompanyForm; window.renderCompanyForm = renderCompanyForm; window.rmArea = rmArea; window.saveCompany = saveCompany;
+window.openCompanyPw = openCompanyPw; window.submitCompanyPw = submitCompanyPw; window.toggleCompanyStatus = toggleCompanyStatus; window.askDeleteCompany = askDeleteCompany;
+window.openRegionPicker = openRegionPicker; window.drawRegionSheet = drawRegionSheet; window.toggleArea = toggleArea;
+window.saveNotice = saveNotice; window.setCallStatus = setCallStatus; window.openMyPw = openMyPw; window.submitMyPw = submitMyPw;
+window.companySetStatus = companySetStatus; window.askDecline = askDecline;
+
+boot();
+})();
+</script>
 </body>
 </html>
