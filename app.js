@@ -66,9 +66,36 @@ function errMsg(e) {
   return (e && (e.message || e.code)) ? String(e.message || e.code) : '알 수 없는 오류';
 }
 function nowMs() { return Date.now(); }
+
+// ── 로그인 요청 한 줄 처리 ─────────────────────────────────
+// 익명 가입과 이메일 로그인이 겹치면 늦게 끝난 쪽이 세션을 덮어쓴다(Firebase SDK는 응답이 온 순서대로
+// currentUser를 바꾼다). 그래서 두 요청을 한 줄로 세워 이메일 로그인이 항상 마지막에 끝나게 한다.
+var AUTH_OP = Promise.resolve();
+function queueAuthOp(fn) {
+  var p = AUTH_OP.then(fn, fn);
+  AUTH_OP = p.then(function() {}, function() {});
+  return p;
+}
+
+// 로그아웃 직후 바로 익명 로그인을 부르지 않고 잠시 미뤄 두는 타이머(이메일 로그인을 누르면 취소)
+var GUEST_TMR = null;
+var GUEST_DELAY_MS = 700;
+function cancelGuestTimer() {
+  if (GUEST_TMR) { clearTimeout(GUEST_TMR); GUEST_TMR = null; }
+}
+
+// 고객(익명) 세션 확보 — 이미 로그인돼 있으면 그 uid를 그대로 쓴다.
 function ensureAuth() {
   if (AUTH.currentUser) return Promise.resolve(AUTH.currentUser.uid);
-  return AUTH.signInAnonymously().then(function(c) { return c.user.uid; });
+  cancelGuestTimer();
+  return queueAuthOp(function() {
+    if (AUTH.currentUser) return AUTH.currentUser.uid;   // 그 사이 이메일 로그인이 끝났으면 익명 로그인을 하지 않는다
+    return AUTH.signInAnonymously().then(function(c) {
+      // 완료 시점에 이미 비익명(직원) 사용자가 있으면 익명 세션으로 덮지 않고 그 세션을 그대로 쓴다
+      if (AUTH.currentUser && !AUTH.currentUser.isAnonymous) return AUTH.currentUser.uid;
+      return c.user.uid;
+    });
+  });
 }
 // 예약번호 4자리: /lookup/{code} 가 비어 있는 값을 고른다(규칙이 중복 생성도 막는다)
 function pickFreeCode(tries) {
@@ -174,6 +201,7 @@ function goTo(key) {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }
+  if (key === 'admin-gate' || key === 'register') cancelGuestTimer();
   if (key === 'about') loadMasterCallStatus();
   if (key === 'area') loadAreaMap();
   if (key === 'admin-panel') {
@@ -887,6 +915,7 @@ function disableNotice() {
 function loadPubWorkers() {
   var el = document.getElementById('pub-wk-list');
   if (!el) return;
+  ensureAuth().then(function() {
   DB.ref('public/workers').once('value', function(snap) {
     var wk = [];
     if (snap.exists()) snap.forEach(function(c) {
@@ -928,6 +957,9 @@ function loadPubWorkers() {
   }, function() {
     el.innerHTML = '<div class="empty"><p>작업자 정보를 불러오지 못했습니다</p></div>';
   });
+  }).catch(function() {
+    el.innerHTML = '<div class="empty"><p>작업자 정보를 불러오지 못했습니다</p></div>';
+  });
 }
 
 // ── 서비스 가능 지역 지도 ──────────────────────────────────
@@ -936,6 +968,7 @@ var AREA_SELECTED_REGION = null;
 
 function loadAreaMap() {
   var cntEl = document.getElementById('area-avail-cnt');
+  ensureAuth().then(function() {
   DB.ref('public/workers').once('value', function(snap) {
     AREA_COVERED = {};
     var cnt = 0;
@@ -950,6 +983,7 @@ function loadAreaMap() {
     if (cntEl) cntEl.textContent = cnt;
     renderAreaRegionList();
   }, function() { renderAreaRegionList(); });
+  }).catch(function() { renderAreaRegionList(); });
 }
 
 // ── 예약 신청(고객) ────────────────────────────────────────
@@ -1047,6 +1081,7 @@ function loadMyBk() {
   var q = document.getElementById('srch-phone').value.trim();
   var el = document.getElementById('my-bk-list');
   el.innerHTML = '<div class="load">⏳ 조회 중...</div>';
+  ensureAuth().then(function() {
   var local = loadMyLocal();
   var jobs = local.slice().reverse().map(function(x) {
     return DB.ref('bookings/' + x.bid).once('value').then(function(s) {
@@ -1099,6 +1134,7 @@ function loadMyBk() {
     }
     el.innerHTML = html;
   }).catch(function(e) { el.innerHTML = '<div class="empty"><p>조회 실패: ' + errMsg(e) + '</p></div>'; });
+  }).catch(function(e) { el.innerHTML = '<div class="empty"><p>조회 실패: ' + errMsg(e) + '</p></div>'; });
 }
 
 // ── 로그인 / 로그아웃 / 가입 ───────────────────────────────
@@ -1109,15 +1145,37 @@ function doLogin() {
   if (!validLoginId(id)) return toast('아이디는 영문·숫자·._- 3~20자입니다.');
   var g = document.getElementById('gate-msg');
   if (g) g.style.display = 'none';
-  AUTH.signInWithEmailAndPassword(loginEmail(id), pw).then(function() {
+  cancelGuestTimer();        // 로그아웃 뒤 예약해 둔 익명 로그인은 취소 — 이메일 로그인을 바로 진행한다
+  LOGIN_PENDING++;
+  queueAuthOp(function() {
+    // 대기 중인 익명 로그인이 있으면 끝난 뒤에 이메일 로그인을 시작한다.
+    // (익명 응답이 늦게 도착해 방금 로그인한 이메일 세션을 덮어쓰지 않도록)
+    return AUTH.signInWithEmailAndPassword(loginEmail(id), pw);
+  }).then(function(cred) {
+    LOGIN_PENDING--;
     document.getElementById('login-pw').value = '';
     try { localStorage.setItem('saved_id', String(id).trim().toLowerCase()); } catch (e) {}
-  }).catch(function(e) { toast(errMsg(e)); });
+    var u = AUTH.currentUser;
+    if (!u || u.isAnonymous) u = cred && cred.user;
+    if (u && !u.isAnonymous) {
+      // 같은 계정으로 다시 로그인하면 Firebase는 uid가 같아 onAuthStateChanged를 다시 부르지 않는다.
+      // 그래서 성공한 세션을 기다리지 않고 바로 관리자 패널로 들어간다(중복 진입은 enterSession이 막는다).
+      enterSession(u);
+    } else {
+      toast('로그인 상태를 확인하지 못했습니다. 다시 시도해 주세요.');
+    }
+  }, function(e) {
+    LOGIN_PENDING--;
+    toast(errMsg(e));
+    if (AUTH.currentUser && AUTH.currentUser.isAnonymous) { loadNotice(); loadPubWorkers(); }
+    else if (!AUTH.currentUser) scheduleGuestSignIn();   // 로그인 실패 뒤에는 고객(익명) 상태로 돌아간다
+  });
 }
 
 function doLogout() {
   CU = null; ALL_BK = []; LAST_CNT = -1; PEND = {}; WK_LIST = []; MEMBERS = [];
   stopListeners(); dismissBanner();
+  cancelGuestTimer();
   if (CALL_TMR) { clearInterval(CALL_TMR); CALL_TMR = null; }
   AUTH.signOut().then(function() {
     var g = document.getElementById('gate-msg'); if (g) g.style.display = 'none';
@@ -1136,7 +1194,8 @@ function submitRegister() {
   if (!name || !id || !pw || !phone) return toast('모든 필수 항목을 입력하세요.');
   if (!validLoginId(id)) return toast('아이디는 영문·숫자·._- 3~20자입니다.');
   if (pw.length < 6) return toast('비밀번호는 6자 이상으로 정하세요.');
-  AUTH.createUserWithEmailAndPassword(loginEmail(id), pw).then(function(cred) {
+  cancelGuestTimer();
+  queueAuthOp(function() { return AUTH.createUserWithEmailAndPassword(loginEmail(id), pw); }).then(function(cred) {
     var uid = cred.user.uid;
     var now = nowMs();
     var paths = {};
@@ -1179,6 +1238,9 @@ function changeMyPassword() {
 
 // ── 로그인 상태 라우팅 ─────────────────────────────────────
 var BOOTED = false;
+var AUTH_SEEN = false;     // onAuthStateChanged 첫 통지 여부(첫 방문 vs 직원 로그아웃 구분)
+var ENTERING_UID = null;   // enterSession 진행 중인 uid(같은 사용자 중복 진입 방지)
+var LOGIN_PENDING = 0;     // 이메일 로그인 요청 진행 중 개수
 
 function showGateMsg(msg) {
   var el = document.getElementById('gate-msg');
@@ -1196,12 +1258,16 @@ function applyRoleUI() {
 }
 
 function enterSession(user) {
+  if (!user || user.isAnonymous) return;
   var uid = user.uid;
+  if (ENTERING_UID === uid) return;   // 같은 사용자 세션으로 진입하는 중이면 중복 실행하지 않는다
+  ENTERING_UID = uid;
   Promise.all([
     DB.ref('users/' + uid).once('value'),
     DB.ref('roles/' + uid).once('value'),
     DB.ref('meta/masterUid').once('value')
   ]).then(function(res) {
+    if (!AUTH.currentUser || AUTH.currentUser.uid !== uid) return;   // 그 사이 로그아웃/다른 계정으로 바뀐 경우
     var prof = res[0].val();
     var role = res[1].val();
     var masterUid = res[2].val();
@@ -1256,22 +1322,49 @@ function enterSession(user) {
     }, 300);
   }).catch(function(e) {
     toast('로그인 처리 오류: ' + errMsg(e));
+  }).then(function() {
+    if (ENTERING_UID === uid) ENTERING_UID = null;
   });
+}
+
+// 익명(고객) 로그인 — 실패하면 예전처럼 안내 토스트
+function guestSignIn() {
+  ensureAuth().catch(function() {
+    // 익명 로그인이 막혀 있으면 조회/예약만 제한된다
+    toast('고객 접수 연결 실패 — 잠시 후 다시 시도해 주세요.');
+  });
+}
+// 로그아웃 직후에는 익명 로그인을 곧바로 부르지 않고 잠시 뒤로 미룬다.
+// 그 사이 이메일 로그인을 누르면 doLogin이 이 타이머를 취소한다(로그인 화면으로 가면 goTo가 취소).
+function scheduleGuestSignIn() {
+  cancelGuestTimer();
+  GUEST_TMR = setTimeout(function() {
+    GUEST_TMR = null;
+    if (AUTH.currentUser) return;
+    guestSignIn();
+  }, GUEST_DELAY_MS);
 }
 
 function initAuth() {
   AUTH.onAuthStateChanged(function(u) {
+    var first = !AUTH_SEEN;
+    AUTH_SEEN = true;
     if (!u) {
       CUST_UID = null;
       if (CU) { CU = null; stopListeners(); }
-      AUTH.signInAnonymously().catch(function() {
-        // 익명 로그인이 막혀 있으면 조회/예약만 제한된다
-        toast('고객 접수 연결 실패 — 잠시 후 다시 시도해 주세요.');
-      });
+      if (first) {
+        // 첫 방문(고객): 익명 세션을 바로 만든다(공지·예약 조회에 필요)
+        guestSignIn();
+      } else {
+        // 직원 로그아웃 직후: 바로 부르지 않고 잠시 뒤에 — 그 사이 이메일 로그인을 누르면 취소된다
+        scheduleGuestSignIn();
+      }
       return;
     }
     if (u.isAnonymous) {
+      cancelGuestTimer();
       CUST_UID = u.uid;
+      if (LOGIN_PENDING) return;   // 이메일 로그인 진행 중에는 공지 팝업/첫 화면 이동으로 끼어들지 않는다
       loadNotice();
       loadPubWorkers();
       if (!BOOTED) {
@@ -1285,6 +1378,7 @@ function initAuth() {
       }
       return;
     }
+    cancelGuestTimer();
     enterSession(u);
   });
 }
@@ -1301,12 +1395,14 @@ function setCallStatus(btn) {
   });
 }
 function loadMasterCallStatus() {
+  ensureAuth().then(function() {
   DB.ref('public/masterStatus').once('value', function(snap) {
     var d = snap.val() || {};
     updateCallStatusUI(d.callStatus || 'available');
     var pub = document.getElementById('master-call-status-pub');
     if (pub) { /* 아래 updateCallStatusUI 가 처리 */ }
   }, function() {});
+  }).catch(function() {});
 }
 
 // ── 리스너 ────────────────────────────────────────────────
