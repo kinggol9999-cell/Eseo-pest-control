@@ -431,9 +431,29 @@ function fbWrap(e) {
 function fbClean(v, n) { return String(v == null ? '' : v).trim().slice(0, n || 200); }
 function fbDigits(v) { return String(v || '').replace(/\D/g, '').slice(0, 20); }
 function fbLoginEmail(id) { return String(id || '').trim().toLowerCase() + '@' + FB_EMAIL_DOMAIN; }
-function fbGet(path) {
-  return DB.ref(path).once('value').then(function(s){ return s.exists() ? s.val() : null; });
+function fbGet(path, timeoutMs) {
+  // RTDB 읽기. 연결이 끊겨 응답이 오지 않을 때 화면이 영원히 기다리지 않도록 시간 제한을 둔다.
+  var ms = timeoutMs || 9000;
+  return new Promise(function(resolve, reject) {
+    var done = false;
+    var timer = setTimeout(function() {
+      if (done) return;
+      done = true;
+      reject(fbFail(504, '서버 연결이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.'));
+    }, ms);
+    DB.ref(path).once('value', function(s) {
+      if (done) return; done = true; clearTimeout(timer);
+      resolve(s.exists() ? s.val() : null);
+    }, function(e) {
+      if (done) return; done = true; clearTimeout(timer);
+      reject(e);
+    });
+  });
 }
+// 로그아웃/로그인으로 인증이 바뀐 뒤 RTDB 연결이 늦게 다시 붙는 경우가 있어 즉시 재연결을 시도한다.
+function fbKickDb() { try { DB.goOffline(); DB.goOnline(); } catch (e) {} }
+function fbDelay(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+function fbIsTimeout(e) { return !!(e && e.__fb && e.status === 504); }
 
 // ── KST 시간 ──────────────────────────────────────────────────
 function fbKst(ms) {
@@ -701,7 +721,15 @@ function fbLogin(body) {
     return AUTH.signInWithEmailAndPassword(fbLoginEmail(id), pw);
   }).then(function(cred) {
     var u = (cred && cred.user) || AUTH.currentUser;
-    return fbProfileCheck(u).then(function(sess) {
+    // 로그아웃 뒤 바로 다시 로그인하면 RTDB 인증 연결이 늦게 붙을 때가 있다 → 즉시 재연결 후,
+    // 그래도 첫 읽기가 시간 초과하면 한 번 더 시도한다.
+    fbKickDb();
+    var attempt = function() { return fbProfileCheck(u).catch(function(e) { if (fbIsTimeout(e)) throw e; throw e; }); };
+    return attempt().catch(function(e) {
+      if (!fbIsTimeout(e)) throw e;
+      fbKickDb();
+      return fbDelay(600).then(attempt);
+    }).then(function(sess) {
       FB_LOGIN_PENDING--;
       if (!sess.ok) {
         return AUTH.signOut().then(function(){ throw sess.err; });
@@ -798,15 +826,24 @@ function fbLoadCompanyState(uid, me) {
 function fbState() {
   var u = AUTH.currentUser;
   if (!u || u.isAnonymous) return Promise.reject(fbFail(401, '로그인이 필요합니다.'));
-  return fbProfileCheck(u).then(function(sess) {
-    if (!sess.ok) throw sess.err;
-    if (sess.user.role === 'master') {
-      return fbLoadMasterState(sess.user).then(function(st) {
-        fbMaybeMigrateLegacy();   // 옛 lookup 조회키 보완(마스터 세션에서 한 번, 멱등)
-        return {ok: true, state: st};
-      });
+  var run = function() {
+    return fbProfileCheck(u).then(function(sess) {
+      if (!sess.ok) throw sess.err;
+      if (sess.user.role === 'master') {
+        return fbLoadMasterState(sess.user).then(function(st) {
+          fbMaybeMigrateLegacy();   // 옛 lookup 조회키 보완(마스터 세션에서 한 번, 멱등)
+          return {ok: true, state: st};
+        });
+      }
+      return fbLoadCompanyState(u.uid, sess.user).then(function(st) { return {ok: true, state: st}; });
+    });
+  };
+  return run().catch(function(e) {
+    if (fbIsTimeout(e)) {
+      fbKickDb();
+      return fbDelay(700).then(run);
     }
-    return fbLoadCompanyState(u.uid, sess.user).then(function(st) { return {ok: true, state: st}; });
+    throw fbWrap(e);
   }).catch(function(e){ throw fbWrap(e); });
 }
 
@@ -1833,7 +1870,12 @@ function finishLogin(user, token){
     if (ST.role === 'master') { ST.adminTab = 'dash'; show('admin'); }
     else show('company');
     toast('환영합니다, ' + ((user && user.name) || '') + '님');
-  }).catch(function(e){ toast(e.message || '불러오지 못했습니다.'); });
+  }).catch(function(e){
+    var b = $('login-btn'); if (b) { b.disabled = false; b.textContent = '로그인'; }
+    ST.me = null; ST.role = null; ST.token = ''; ST.state = null; ST.stateJson = '';
+    try { sessionStorage.removeItem('eseo_token'); } catch(x) {}
+    toast(e.message || '불러오지 못했습니다.');
+  });
 }
 function renderPwSetup(){
   $('sc-pwsetup').innerHTML = '<div class="auth">'
