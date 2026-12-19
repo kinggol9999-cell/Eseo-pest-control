@@ -433,12 +433,13 @@ function fbDigits(v) { return String(v || '').replace(/\D/g, '').slice(0, 20); }
 function fbLoginEmail(id) { return String(id || '').trim().toLowerCase() + '@' + FB_EMAIL_DOMAIN; }
 function fbGet(path, timeoutMs) {
   // RTDB 읽기. 연결이 끊겨 응답이 오지 않을 때 화면이 영원히 기다리지 않도록 시간 제한을 둔다.
-  var ms = timeoutMs || 9000;
+  var ms = timeoutMs || 30000;
   return new Promise(function(resolve, reject) {
     var done = false;
     var timer = setTimeout(function() {
       if (done) return;
       done = true;
+      fbKickDb();
       reject(fbFail(504, '서버 연결이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.'));
     }, ms);
     DB.ref(path).once('value', function(s) {
@@ -614,6 +615,12 @@ function fbRequireCompany() {
 
 // ── 공개 정보 ─────────────────────────────────────────────────
 function fbPublic() {
+  return fbPublicOnce().catch(function(e) {
+    if (fbIsTimeout(e)) { fbKickDb(); return fbDelay(800).then(fbPublicOnce); }
+    throw fbWrap(e);
+  });
+}
+function fbPublicOnce() {
   return Promise.all([fbGet('public/notice'), fbGet('public/masterStatus'), fbGet('public/companies')]).then(function(r) {
     var notice = r[0];
     if (notice && notice.enabled === false) notice = {enabled: false};
@@ -627,7 +634,7 @@ function fbPublic() {
       callStatus: (r[1] && r[1].callStatus) || 'available',
       companies: comps, companyCount: comps.length, sizes: FB_SIZES,
       deposit: {day: FB_DEPOSIT_DAY, night: FB_DEPOSIT_NIGHT}, nightNow: fbIsNight()};
-  }).catch(function(e){ throw fbWrap(e); });
+  });
 }
 
 // ── 고객 예약 ─────────────────────────────────────────────────
